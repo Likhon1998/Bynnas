@@ -16,14 +16,17 @@ import DetailPage from './components/DetailPage.jsx';
 import Footer from './components/Footer.jsx';
 import Atmosphere from './components/Atmosphere.jsx';
 import { parseHash } from './components/FeatureIcon.jsx';
-import { products, whatWeDo } from './data/products.js';
-import { getBlogPost } from './data/blog.js';
+import { useSiteData } from './site/SiteContext.jsx';
 import { initScrollAnimations } from './animations/scrollAnimations.js';
 import { initParallax } from './animations/parallax.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+    const site = useSiteData();
+    const products = site.products || [];
+    const services = site.services || [];
+    const blogPosts = site.blogPosts || [];
     const rootRef = useRef(null);
     const [route, setRoute] = useState(() => parseHash());
 
@@ -64,9 +67,9 @@ export default function App() {
         return () => ctx.revert();
     }, [route]);
 
-    const product = route.type === 'product' ? products.find((p) => p.id === route.slug) : null;
-    const service = route.type === 'do' ? whatWeDo.find((p) => p.id === route.slug) : null;
-    const article = route.type === 'blog' ? getBlogPost(route.slug) : null;
+    const product = route.type === 'product' ? products.find((p) => p.id === route.slug || (route.slug === 'restora' && p.id === 'restors')) : null;
+    const service = route.type === 'do' ? services.find((p) => p.id === route.slug) : null;
+    const article = route.type === 'blog' ? blogPosts.find((p) => p.id === route.slug) : null;
     const showBlogList = route.type === 'blog-list';
     const isHome = route.type === 'home';
 
@@ -88,7 +91,7 @@ export default function App() {
                     </>
                 )}
                 {product && <DetailPage kind="product" item={product} siblings={products} />}
-                {service && <DetailPage kind="do" item={service} siblings={whatWeDo} />}
+                {service && <DetailPage kind="do" item={service} siblings={services} />}
                 {showBlogList && <BlogIndex />}
                 {article && <BlogPost post={article} />}
                 {!isHome && !product && !service && !showBlogList && !article && (

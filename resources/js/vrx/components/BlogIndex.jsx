@@ -1,22 +1,25 @@
-import { useEffect, useRef, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { blogPosts } from '../data/blog.js';
 import BlogCard from './BlogCard.jsx';
+import { useSiteData } from '../site/SiteContext.jsx';
 
 const PER_PAGE = 9;
 
 export default function BlogIndex() {
     const ref = useRef(null);
+    const site = useSiteData();
+    const blogPosts = site.blogPosts || [];
+    const blog = site.blog || {};
     const [page, setPage] = useState(1);
     const categories = useMemo(
-        () => ['All', ...Array.from(new Set(blogPosts.map((p) => p.category)))],
-        [],
+        () => ['All', ...Array.from(new Set(blogPosts.map((p) => p.category).filter(Boolean)))],
+        [blogPosts],
     );
     const [filter, setFilter] = useState('All');
 
     const filtered = useMemo(
         () => (filter === 'All' ? blogPosts : blogPosts.filter((p) => p.category === filter)),
-        [filter],
+        [filter, blogPosts],
     );
 
     const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
@@ -50,10 +53,9 @@ export default function BlogIndex() {
                         Home
                     </a>
                     <span className="section-kicker">Blog</span>
-                    <h1>All articles</h1>
+                    <h1>{blog.index_title || 'All articles'}</h1>
                     <p>
-                        Practical writing on custom software, integration, cloud, security, and delivery —
-                        built for teams that rely on their systems every day.
+                        {blog.index_intro || 'Practical writing on custom software, integration, cloud, security, and delivery — built for teams that rely on their systems every day.'}
                     </p>
                     <p className="blog-index__count">{filtered.length} articles</p>
                 </div>
@@ -84,23 +86,11 @@ export default function BlogIndex() {
 
                 {totalPages > 1 && (
                     <div className="blog-index__pager">
-                        <button
-                            type="button"
-                            className="blog-index__page-btn"
-                            disabled={safePage <= 1}
-                            onClick={() => setPage((p) => Math.max(1, p - 1))}
-                        >
+                        <button type="button" className="blog-index__page-btn" disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
                             Previous
                         </button>
-                        <span className="blog-index__page-label">
-                            Page {safePage} of {totalPages}
-                        </span>
-                        <button
-                            type="button"
-                            className="blog-index__page-btn"
-                            disabled={safePage >= totalPages}
-                            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                        >
+                        <span className="blog-index__page-label">Page {safePage} of {totalPages}</span>
+                        <button type="button" className="blog-index__page-btn" disabled={safePage >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>
                             Next
                         </button>
                     </div>

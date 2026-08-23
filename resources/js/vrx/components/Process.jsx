@@ -1,4 +1,6 @@
-const copy = [
+import { useSiteData } from '../site/SiteContext.jsx';
+
+const defaultSteps = [
     { n: '01', title: 'Understand', text: 'We sit with your team and learn what they actually need.' },
     { n: '02', title: 'Plan', text: 'We design the system — screens, roles, data, integrations.' },
     { n: '03', title: 'Build', text: 'Development and testing happen with your input, not in isolation.' },
@@ -8,19 +10,22 @@ const copy = [
 ];
 
 export default function Process() {
+    const site = useSiteData();
+    const process = site.process || {};
+    const steps = site.processSteps?.length ? site.processSteps : defaultSteps;
+
     return (
         <section id="process" className="process">
             <div className="process-copy">
-                <span className="section-kicker">How we deliver</span>
-                <h2>Clear steps. No surprises.</h2>
+                <span className="section-kicker">{process.kicker || 'How we deliver'}</span>
+                <h2>{process.title || 'Clear steps. No surprises.'}</h2>
                 <p>
-                    Same process every time. You know what is happening, when it is
-                    happening, and who is responsible.
+                    {process.description || 'Same process every time. You know what is happening, when it is happening, and who is responsible.'}
                 </p>
             </div>
             <ol className="process-timeline">
-                {copy.map((step) => (
-                    <li key={step.n} className="process-step">
+                {steps.map((step) => (
+                    <li key={step.n || step.title} className="process-step">
                         <span className="process-step__marker" aria-hidden="true">
                             <span className="process-step__icon" />
                         </span>

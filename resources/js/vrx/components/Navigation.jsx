@@ -1,77 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
-import { products } from '../data/products.js';
+import { useSiteData } from '../site/SiteContext.jsx';
 
-const productMeta = {
-    restors: {
-        short: 'Restora',
-        accent: '#f59e0b',
-        blurb: 'Restaurants & kitchens',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 11h16v8H4zM7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-        ),
-    },
-    webpos: {
-        short: 'Webpos',
-        accent: '#8b5cf6',
-        blurb: 'Retail & billing',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-        ),
-    },
-    port: {
-        short: 'Port',
-        accent: '#06b6d4',
-        blurb: 'Ops dashboard',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
-        ),
-    },
-    pharma: {
-        short: 'Pharma',
-        accent: '#10b981',
-        blurb: 'Pharmacy ops',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-        ),
-    },
-    bus: {
-        short: 'Bus',
-        accent: '#6366f1',
-        blurb: 'Fleet & tickets',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="6" width="18" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <circle cx="7.5" cy="18" r="1.4" fill="currentColor" />
-                <circle cx="16.5" cy="18" r="1.4" fill="currentColor" />
-            </svg>
-        ),
-    },
+const productIcons = {
+    restors: (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11h16v8H4zM7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+    ),
+    webpos: (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+    ),
+    port: (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+    ),
+    pharma: (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+    ),
+    bus: (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <circle cx="7.5" cy="18" r="1.4" fill="currentColor" />
+            <circle cx="16.5" cy="18" r="1.4" fill="currentColor" />
+        </svg>
+    ),
 };
 
-const productLinks = products.map((p) => {
-    const meta = productMeta[p.id] || { short: p.title, accent: '#7c3aed', blurb: p.kicker, icon: null };
-    return {
-        id: p.id,
-        href: `#/products/${p.id === 'restors' ? 'restora' : p.id}`,
-        short: meta.short,
-        blurb: meta.blurb,
-        accent: meta.accent,
-        icon: meta.icon,
-    };
-});
-
-const sectionLinks = [
+const defaultNav = [
     { href: '#what-we-do', label: 'What We Do' },
     { href: '#process', label: 'Process' },
     { href: '#suite', label: 'Products', dropdown: true },
@@ -97,7 +60,6 @@ export function goTo(href) {
         return;
     }
 
-    // Section is on the home page — navigate home, then scroll
     window.location.hash = href;
 }
 
@@ -110,6 +72,22 @@ function activeFromHash(home) {
 }
 
 export default function Navigation({ home }) {
+    const site = useSiteData();
+    const brand = site.brand?.name || 'BYNNAS';
+    const sectionLinks = (site.nav?.length ? site.nav : defaultNav).map((item) => ({
+        href: item.href,
+        label: item.label,
+        dropdown: item.dropdown || item.label === 'Products',
+    }));
+    const productLinks = (site.products || []).map((p) => ({
+        id: p.id,
+        href: `#/products/${p.id === 'restors' ? 'restora' : p.id}`,
+        short: p.short || p.title,
+        blurb: p.industry || p.kicker || '',
+        accent: p.accent || '#7c3aed',
+        icon: productIcons[p.id] || productIcons.webpos,
+    }));
+
     const [active, setActive] = useState(() => activeFromHash(home));
     const [open, setOpen] = useState(false);
     const [productsOpen, setProductsOpen] = useState(false);
@@ -217,7 +195,7 @@ export default function Navigation({ home }) {
                             <path d="M16 3 L28 10 V22 L16 29 L4 22 V10 Z" fill="url(#hexg)" />
                         </svg>
                     </span>
-                    <span className="vrx-nav__word">BYNNAS</span>
+                    <span className="vrx-nav__word">{brand}</span>
                 </a>
                 <button
                     type="button"

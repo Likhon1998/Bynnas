@@ -1,53 +1,62 @@
+import { useSiteData } from '../site/SiteContext.jsx';
+
 export default function Footer() {
+    const site = useSiteData();
+    const brand = site.brand || {};
+    const contact = site.contact || {};
+    const footerLinks = site.footerLinks || {};
+    const social = site.socialLinks || [];
+    const columns = Object.keys(footerLinks).length
+        ? Object.entries(footerLinks)
+        : [
+            ['Solutions', []],
+            ['Products', []],
+            ['Company', []],
+        ];
+
     return (
         <footer id="contact" className="footer">
             <div className="footer__inner">
                 <div className="footer__brand">
-                    <p className="footer__word">BYNNAS</p>
+                    <p className="footer__word">{brand.name || 'BYNNAS'}</p>
                     <p className="footer__web">
-                        Bynnas IT Solutions provides operational software for retail,
-                        hospitality, pharmacy, and transport organizations.
+                        {brand.tagline || 'Bynnas IT Solutions provides operational software for retail, hospitality, pharmacy, and transport organizations.'}
                     </p>
                 </div>
                 <div className="footer__links">
-                    <div className="footer__col">
-                        <h3>Solutions</h3>
-                        <a href="#what-we-do">Custom Software</a>
-                        <a href="#what-we-do">System Integration</a>
-                        <a href="#what-we-do">Cloud Deployment</a>
-                        <a href="#what-we-do">Support &amp; Training</a>
-                    </div>
-                    <div className="footer__col">
-                        <h3>Products</h3>
-                        <a href="#/products/restors">Restora</a>
-                        <a href="#/products/webpos">Webpos</a>
-                        <a href="#/products/port">Bynnas Port</a>
-                        <a href="#/products/pharma">Bynnas Pharma</a>
-                    </div>
-                    <div className="footer__col">
-                        <h3>Company</h3>
-                        <a href="#process">Process</a>
-                        <a href="#achievements">Achievements</a>
-                        <a href="#clients">Clients</a>
-                        <a href="#/blog">Blog</a>
-                    </div>
+                    {columns.map(([heading, links]) => (
+                        <div className="footer__col" key={heading}>
+                            <h3>{heading}</h3>
+                            {(links || []).map((link) => (
+                                <a key={`${link.href}-${link.label}`} href={link.href}>{link.label}</a>
+                            ))}
+                        </div>
+                    ))}
                     <div className="footer__col">
                         <h3>Contact</h3>
-                        <a className="footer__mail" href="mailto:bynnasit@gmail.com">
-                            bynnasit@gmail.com
-                        </a>
-                        <a className="footer__phone" href="tel:+8801781165054">
-                            01781165054
-                        </a>
-                        <a href="https://bynnas.com">bynnas.com</a>
+                        {contact.email && (
+                            <a className="footer__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+                        )}
+                        {contact.phone && (
+                            <a className="footer__phone" href={`tel:${String(contact.phone).replace(/^0/, '+880')}`}>
+                                {contact.phone}
+                            </a>
+                        )}
+                        {contact.website && (
+                            <a href={contact.website}>{contact.website.replace(/^https?:\/\//, '')}</a>
+                        )}
                     </div>
                 </div>
                 <div className="footer__bottom">
-                    <p className="footer__copy">© {new Date().getFullYear()} BYNNAS IT SOLUTIONS</p>
+                    <p className="footer__copy">
+                        © {new Date().getFullYear()} {contact.copyright || 'BYNNAS IT SOLUTIONS'}
+                    </p>
                     <ul className="footer__social">
-                        <li><a href="https://linkedin.com" aria-label="LinkedIn">in</a></li>
-                        <li><a href="https://facebook.com" aria-label="Facebook">f</a></li>
-                        <li><a href="https://x.com" aria-label="Twitter">𝕏</a></li>
+                        {social.map((item) => (
+                            <li key={item.href}>
+                                <a href={item.href} aria-label={item.label}>{item.label}</a>
+                            </li>
+                        ))}
                     </ul>
                 </div>
             </div>

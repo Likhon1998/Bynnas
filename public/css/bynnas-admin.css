@@ -1,0 +1,939 @@
+/* Bynnas admin — Filament theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bynnas-ink: #0a1128;
+    --bynnas-ink-soft: #121a36;
+    --bynnas-paper: #f8f9fc;
+    --bynnas-paper-2: #eef1f8;
+    --bynnas-line: rgba(15, 23, 42, 0.08);
+    --bynnas-accent: #6366f1;
+    --bynnas-accent-soft: #eef2ff;
+    --bynnas-teal: #10b981;
+    --bynnas-purple: #7c5cfc;
+    --bynnas-green: #22c55e;
+    --bynnas-blue: #3b82f6;
+    --bynnas-orange: #f97316;
+}
+
+/* Typography */
+.fi-body,
+.fi-simple-layout,
+.fi-main,
+.fi-sidebar,
+.fi-topbar,
+.fi-fo-field-wrp-label,
+.fi-ta,
+.fi-modal,
+.fi-btn {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
+}
+
+.fi-header-heading,
+.bynnas-login__mark {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: -0.03em;
+}
+
+.fi-body {
+    background: #f8f9fc !important;
+}
+
+.fi-simple-main {
+    background:
+        radial-gradient(800px 400px at 50% -20%, rgba(196, 92, 38, 0.12), transparent 60%),
+        linear-gradient(165deg, #101826 0%, #1a2438 48%, #0f6e6a 160%) !important;
+}
+
+.fi-sidebar {
+    background: #0a1128 !important;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: transparent !important;
+}
+
+.fi-sidebar .fi-logo,
+.fi-sidebar .fi-logo span,
+.fi-sidebar-nav .fi-sidebar-item-label,
+.fi-sidebar-group-label {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.42) !important;
+    margin-top: 0.75rem !important;
+}
+
+.fi-sidebar-item-button {
+    border-radius: 0.75rem !important;
+}
+
+.fi-sidebar-item-button:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-button,
+.fi-sidebar-item-button[aria-current='page'] {
+    background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%) !important;
+    box-shadow: 0 10px 24px -12px rgba(99, 102, 241, 0.9);
+    color: #fff !important;
+}
+
+.fi-sidebar-item-icon {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-icon,
+.fi-sidebar-item-active .fi-sidebar-item-label {
+    color: #fff !important;
+}
+
+.bynnas-brand-mark {
+    display: inline-flex;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.7rem;
+    background: linear-gradient(145deg, #818cf8, #6366f1 55%, #7c3aed);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 8px 18px -10px rgba(99, 102, 241, 0.9);
+}
+
+.bynnas-brand-name {
+    color: #fff !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.bynnas-brand-name span {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.fi-topbar nav {
+    background: #fff !important;
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--bynnas-line) !important;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Cards / sections */
+.fi-section,
+.fi-wi-stats-overview-stat,
+.fi-ta-ctn,
+.fi-fo-tabs {
+    border-radius: 0.9rem !important;
+    border: 1px solid var(--bynnas-line) !important;
+    box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.35) !important;
+    background: #fff !important;
+}
+
+.fi-section-header-heading {
+    font-weight: 700 !important;
+}
+
+.fi-section-header-description,
+.fi-fo-field-wrp-hint {
+    color: #5b6475 !important;
+}
+
+/* Primary actions */
+.fi-btn-primary,
+.fi-ac-btn-action {
+    background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
+    border: none !important;
+    box-shadow: 0 10px 24px -12px rgba(99, 102, 241, 0.8) !important;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-btn-primary {
+    background: linear-gradient(135deg, #c45c26, #a84616) !important;
+    box-shadow: 0 10px 24px -12px rgba(196, 92, 38, 0.8) !important;
+}
+
+.fi-btn-primary:hover,
+.fi-ac-btn-action:hover {
+    filter: brightness(1.05);
+}
+
+/* Login page */
+.fi-body:has(.bynnas-login-hero) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    min-height: 100vh;
+    background: #f6f1ea !important;
+}
+
+.bynnas-login-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 3.5rem 3.25rem;
+    color: #f7f4ee;
+    background:
+        radial-gradient(900px 520px at 12% 8%, rgba(196, 92, 38, 0.34), transparent 58%),
+        radial-gradient(720px 480px at 92% 88%, rgba(15, 110, 106, 0.42), transparent 55%),
+        linear-gradient(165deg, #0b1220 0%, #141c2e 48%, #0d3d3b 140%);
+}
+
+.bynnas-login-hero__glow {
+    position: absolute;
+    width: 22rem;
+    height: 22rem;
+    right: -6rem;
+    top: -5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 176, 137, 0.28), transparent 68%);
+    pointer-events: none;
+}
+
+.bynnas-login-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 30% 40%, black, transparent 72%);
+    pointer-events: none;
+}
+
+.bynnas-login-hero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 28rem;
+}
+
+.bynnas-login-hero__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    margin-bottom: 1.35rem;
+    border-radius: 0.95rem;
+    background: linear-gradient(145deg, #e07a42, #c45c26 42%, #a84616);
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    box-shadow: 0 16px 32px -16px rgba(196, 92, 38, 0.9);
+}
+
+.bynnas-login-hero__brand {
+    margin: 0 0 0.85rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ffb089;
+}
+
+.bynnas-login-hero h1 {
+    margin: 0 0 0.85rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(2.1rem, 3.4vw, 3.15rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+
+.bynnas-login-hero p {
+    margin: 0 0 1.6rem;
+    max-width: 22rem;
+    color: rgba(247, 244, 238, 0.74);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.bynnas-login-hero ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bynnas-login-hero li {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(247, 244, 238, 0.86);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-simple-layout {
+    min-height: 100vh;
+    width: 100%;
+    background: #f6f1ea !important;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-simple-main-ctn {
+    min-height: 100vh !important;
+    background: #f6f1ea !important;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-simple-main {
+    width: min(100%, 28rem) !important;
+    margin: 0 !important;
+    padding: 0 1.5rem !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    ring: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-shadow: 0 0 #0000 !important;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-simple-header {
+    display: none !important;
+}
+
+.bynnas-login {
+    text-align: left;
+    margin: 0 0 1.75rem;
+    color: var(--bynnas-ink);
+}
+
+.bynnas-login__mark {
+    display: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 1.1rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(145deg, #e07a42, #c45c26 42%, #a84616);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.15rem;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+}
+
+.bynnas-login__eyebrow {
+    margin: 0 0 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bynnas-accent);
+}
+
+.bynnas-login h2 {
+    margin: 0 0 0.45rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--bynnas-ink);
+}
+
+.bynnas-login__lead {
+    margin: 0;
+    color: #667085;
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-input-wrp {
+    border-radius: 0.9rem !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 1px rgba(12, 18, 34, 0.08) !important;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-input {
+    min-height: 2.7rem;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-btn-primary,
+.fi-body:has(.bynnas-login-hero) .fi-ac-btn-action {
+    width: 100%;
+    display: flex !important;
+    min-height: 2.85rem;
+    border-radius: 0.9rem !important;
+    font-size: 0.95rem !important;
+}
+
+.fi-body:has(.bynnas-login-hero) .fi-form-actions,
+.fi-body:has(.bynnas-login-hero) .fi-ac {
+    width: 100%;
+}
+
+.fi-simple-card {
+    border-radius: 1.25rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55) !important;
+}
+
+@media (max-width: 960px) {
+    .fi-body:has(.bynnas-login-hero) {
+        grid-template-columns: 1fr;
+    }
+
+    .bynnas-login-hero {
+        min-height: auto;
+        padding: 1.6rem 1.4rem 1.4rem;
+    }
+
+    .bynnas-login-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .bynnas-login-hero p,
+    .bynnas-login-hero ul {
+        display: none;
+    }
+
+    .bynnas-login__mark {
+        display: inline-flex;
+    }
+
+    .fi-body:has(.bynnas-login-hero) .fi-simple-main {
+        padding: 1.5rem 1.25rem 2.5rem !important;
+    }
+}
+
+/* Dashboard home */
+.fi-page:has(.bynnas-home) .fi-header,
+.fi-simple-page:has(.bynnas-home) .fi-header {
+    display: none !important;
+}
+
+.fi-wi:has(.bynnas-home),
+.fi-wi-widget:has(.bynnas-home) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.bynnas-home {
+    display: grid;
+    gap: 1.15rem;
+}
+
+.bynnas-home__welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+    min-height: 8.5rem;
+    padding: 1.4rem 1.6rem 1.2rem 1.75rem;
+    border-radius: 1rem;
+    background:
+        radial-gradient(420px 180px at 88% 20%, rgba(167, 139, 250, 0.28), transparent 60%),
+        linear-gradient(100deg, #eef4ff 0%, #f3eeff 58%, #e8f0ff 100%);
+    border: 1px solid rgba(99, 102, 241, 0.08);
+}
+
+.bynnas-home__welcome h2 {
+    margin: 0 0 0.4rem;
+    color: #111827;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.bynnas-home__welcome p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.bynnas-home__welcome-art {
+    flex: 0 0 11rem;
+    max-width: 11rem;
+}
+
+.bynnas-home__welcome-art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.bynnas-home__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.bynnas-stat {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.05rem 1rem;
+    border-radius: 1rem;
+    background: #fff;
+    border: 1px solid var(--bynnas-line);
+    box-shadow: 0 12px 28px -24px rgba(15, 23, 42, 0.45);
+    text-decoration: none !important;
+    min-height: 8.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bynnas-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -20px rgba(15, 23, 42, 0.45);
+}
+
+.bynnas-stat__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.bynnas-stat__icon {
+    display: inline-flex;
+    width: 2.35rem;
+    height: 2.35rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.7rem;
+}
+
+.bynnas-stat__icon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.bynnas-stat--purple .bynnas-stat__icon { background: #efe9ff; color: #7c5cfc; }
+.bynnas-stat--green .bynnas-stat__icon { background: #e9f8ef; color: #16a34a; }
+.bynnas-stat--blue .bynnas-stat__icon { background: #e8f1fe; color: #2563eb; }
+.bynnas-stat--orange .bynnas-stat__icon { background: #fff1e7; color: #ea580c; }
+
+.bynnas-stat__spark {
+    width: 5.5rem;
+    height: 2.1rem;
+}
+
+.bynnas-stat__label {
+    margin-top: 0.85rem;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.bynnas-stat__value {
+    color: #0f172a;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.bynnas-stat__meta {
+    margin-top: 0.2rem;
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+.bynnas-home__mid,
+.bynnas-home__bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    gap: 1rem;
+}
+
+.bynnas-card {
+    background: #fff;
+    border: 1px solid var(--bynnas-line);
+    border-radius: 1rem;
+    box-shadow: 0 12px 28px -24px rgba(15, 23, 42, 0.45);
+    padding: 1.05rem 1.15rem 1.15rem;
+}
+
+.bynnas-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.bynnas-card__head h3 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.bynnas-card__select {
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid var(--bynnas-line);
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.bynnas-chart svg {
+    width: 100%;
+    height: 13.5rem;
+    display: block;
+}
+
+.bynnas-chart__labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.45rem;
+    color: #94a3b8;
+    font-size: 0.72rem;
+}
+
+.bynnas-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.bynnas-chart__legend i {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.35rem;
+    border-radius: 999px;
+    vertical-align: middle;
+}
+
+.bynnas-chart__legend .is-purple { background: #7c5cfc; }
+.bynnas-chart__legend .is-green { background: #22c55e; }
+.bynnas-chart__legend .is-blue { background: #3b82f6; }
+
+.bynnas-activity {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+}
+
+.bynnas-activity a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.7rem;
+    align-items: start;
+    padding: 0.7rem 0.2rem;
+    border-bottom: 1px solid #f1f5f9;
+    text-decoration: none !important;
+}
+
+.bynnas-activity li:last-child a {
+    border-bottom: 0;
+}
+
+.bynnas-activity strong {
+    display: block;
+    color: #0f172a;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+
+.bynnas-activity em {
+    display: block;
+    margin-top: 0.12rem;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-style: normal;
+}
+
+.bynnas-activity time {
+    color: #94a3b8;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+.bynnas-activity__dot {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+}
+
+.bynnas-activity__dot svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.bynnas-activity__dot--purple { background: #efe9ff; color: #7c5cfc; }
+.bynnas-activity__dot--green { background: #e9f8ef; color: #16a34a; }
+.bynnas-activity__dot--blue { background: #e8f1fe; color: #2563eb; }
+.bynnas-activity__dot--orange { background: #fff1e7; color: #ea580c; }
+
+.fi-page:has(.bynnas-home) > section {
+    padding-top: 1.1rem !important;
+}
+
+.bynnas-table-wrap {
+    overflow-x: auto;
+}
+
+.bynnas-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bynnas-table th,
+.bynnas-table td {
+    padding: 0.7rem 0.45rem;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.84rem;
+}
+
+.bynnas-table th {
+    color: #94a3b8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.bynnas-table td {
+    color: #334155;
+}
+
+.bynnas-table a {
+    color: #0f172a;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.bynnas-pill {
+    display: inline-flex;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.bynnas-pill--live {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.bynnas-quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+.bynnas-quick__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-height: 5.4rem;
+    padding: 0.9rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--bynnas-line);
+    background: #f8fafc;
+    color: #0f172a !important;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.bynnas-quick__btn:hover {
+    transform: translateY(-1px);
+    background: #fff;
+}
+
+.bynnas-quick__btn span {
+    display: inline-flex;
+    width: 2.1rem;
+    height: 2.1rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+}
+
+.bynnas-quick__btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.bynnas-quick__btn--purple span { background: #efe9ff; color: #7c5cfc; }
+.bynnas-quick__btn--green span { background: #e9f8ef; color: #16a34a; }
+.bynnas-quick__btn--blue span { background: #e8f1fe; color: #2563eb; }
+.bynnas-quick__btn--orange span { background: #fff1e7; color: #ea580c; }
+
+.bynnas-empty {
+    color: #94a3b8;
+    font-size: 0.86rem;
+    padding: 0.6rem 0;
+}
+
+.bynnas-topbar-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-inline-end: 0.35rem;
+}
+
+.bynnas-live-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.8rem;
+    border-radius: 0.7rem;
+    background: #eef2ff;
+    color: #4338ca !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.bynnas-live-btn svg {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.bynnas-bell {
+    position: relative;
+    display: inline-flex;
+    width: 2.2rem;
+    height: 2.2rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #475569;
+    cursor: default;
+}
+
+.bynnas-bell svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.bynnas-bell span {
+    position: absolute;
+    top: -0.15rem;
+    right: -0.1rem;
+    min-width: 1.05rem;
+    height: 1.05rem;
+    padding: 0 0.22rem;
+    border-radius: 999px;
+    background: #7c5cfc;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1.05rem;
+    text-align: center;
+}
+
+.bynnas-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.4rem 0.75rem 0.9rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.bynnas-sidebar-user__avatar {
+    display: inline-flex;
+    width: 2.15rem;
+    height: 2.15rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(145deg, #818cf8, #6366f1);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.bynnas-sidebar-user__meta {
+    min-width: 0;
+}
+
+.bynnas-sidebar-user__meta strong,
+.bynnas-sidebar-user__meta em {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bynnas-sidebar-user__meta strong {
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.bynnas-sidebar-user__meta em {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    font-style: normal;
+}
+
+@media (max-width: 1100px) {
+    .bynnas-home__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bynnas-home__mid,
+    .bynnas-home__bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .bynnas-home__welcome-art {
+        display: none;
+    }
+
+    .bynnas-home__stats,
+    .bynnas-quick {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bynnas-settings-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--bynnas-line);
+}
+
+.bynnas-settings-foot p {
+    margin: 0;
+    color: #5b6475;
+    font-size: 0.9rem;
+}

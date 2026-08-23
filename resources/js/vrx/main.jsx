@@ -1,23 +1,41 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { SiteProvider } from './site/SiteContext.jsx';
 import './styles/variables.css';
 import './styles/global.css';
 import './styles/sections.css';
 import './styles/products-scroll.css';
 import './styles/responsive.css';
 
-const rootEl = document.getElementById('root');
+class ErrorBoundary extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = { error: null };
+    }
 
-try {
-    createRoot(rootEl).render(<App />);
-} catch (error) {
-    rootEl.innerHTML = `<p class="boot">${String(error)}</p>`;
-    console.error(error);
+    static getDerivedStateFromError(error) {
+        return { error };
+    }
+
+    componentDidCatch(error) {
+        console.error(error);
+    }
+
+    render() {
+        if (this.state.error) {
+            return <p className="boot">{String(this.state.error.message || this.state.error)}</p>;
+        }
+        return this.props.children;
+    }
 }
 
-window.addEventListener('error', (event) => {
-    if (!rootEl.querySelector('.vrx-page')) {
-        rootEl.innerHTML = `<p class="boot">${event.message}</p>`;
-    }
-});
+const rootEl = document.getElementById('root');
+
+createRoot(rootEl).render(
+    <ErrorBoundary>
+        <SiteProvider>
+            <App />
+        </SiteProvider>
+    </ErrorBoundary>,
+);

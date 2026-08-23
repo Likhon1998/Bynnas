@@ -1,19 +1,22 @@
-import { blogPosts } from '../data/blog.js';
 import BlogCard from './BlogCard.jsx';
+import { useSiteData } from '../site/SiteContext.jsx';
 
 const PREVIEW_COUNT = 3;
 
 export default function Blog() {
-    const preview = blogPosts.slice(0, PREVIEW_COUNT);
+    const site = useSiteData();
+    const posts = site.blogPosts || [];
+    const blog = site.blog || {};
+    const preview = posts.slice(0, PREVIEW_COUNT);
 
     return (
         <section id="blog" className="blog">
             <div className="section-wrap">
                 <div className="blog__head">
-                    <span className="section-kicker">Insights</span>
-                    <h2 className="blog__title">From the Bynnas desk</h2>
+                    <span className="section-kicker">{blog.kicker || 'Insights'}</span>
+                    <h2 className="blog__title">{blog.title || 'From the Bynnas desk'}</h2>
                     <p className="blog__sub">
-                        Short, practical notes on software, cloud, integration, and delivery.
+                        {blog.subtitle || 'Short, practical notes on software, cloud, integration, and delivery.'}
                     </p>
                 </div>
 

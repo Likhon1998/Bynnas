@@ -72,26 +72,28 @@ function tabLabel(sib) {
     return tabMeta[sib.id]?.label || sib.title.replace('Bynnas ', '').replace('Bus ', '');
 }
 
-function contactHref(productName) {
-    const subject = encodeURIComponent(`Order inquiry: ${productName}`);
-    const body = encodeURIComponent(
-        `Hi Bynnas team,\n\nI want to get ${productName} for my business.\n\nBusiness name:\nLocation:\nTeam size:\n\nThanks.`,
-    );
-    return `mailto:bynnasit@gmail.com?subject=${subject}&body=${body}`;
-}
-
 export default function DetailPage({ kind, item, siblings }) {
     const ref = useRef(null);
-    const face = faces[item.face];
+    const face = item.image || faces[item.face];
     const prefix = kind === 'product' ? '#/products/' : '#/do/';
     const backHref = kind === 'product' ? '#suite' : '#what-we-do';
     const backLabel = kind === 'product' ? 'All products' : 'All services';
-    const meta = tabMeta[item.id] || { accent: '#7c3aed', label: item.title };
-    const hook = orderCopy[item.id] || {
-        hook: 'Built for teams that cannot afford downtime.',
-        cta: kind === 'product' ? 'Request this product' : 'Talk to us',
-        win: item.lead,
+    const meta = tabMeta[item.id] || { accent: item.accent || '#7c3aed', label: item.short || item.title };
+    const hook = {
+        hook: item.hook || orderCopy[item.id]?.hook || 'Built for teams that cannot afford downtime.',
+        cta: item.cta || orderCopy[item.id]?.cta || (kind === 'product' ? 'Request this product' : 'Talk to us'),
+        win: item.win || orderCopy[item.id]?.win || item.lead,
     };
+
+    const email = (typeof window !== 'undefined' && window.__BYNNAS_SITE__?.contact?.email) || 'bynnasit@gmail.com';
+
+    function contactHref(productName) {
+        const subject = encodeURIComponent(`Order inquiry: ${productName}`);
+        const body = encodeURIComponent(
+            `Hi Bynnas team,\n\nI want to get ${productName} for my business.\n\nBusiness name:\nLocation:\nTeam size:\n\nThanks.`,
+        );
+        return `mailto:${email}?subject=${subject}&body=${body}`;
+    }
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -233,8 +235,8 @@ export default function DetailPage({ kind, item, siblings }) {
                                 <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                         </a>
-                        <a className="detail-order__mail" href="mailto:bynnasit@gmail.com">
-                            bynnasit@gmail.com
+                        <a className="detail-order__mail" href={`mailto:${email}`}>
+                            {email}
                         </a>
                     </div>
                 </div>

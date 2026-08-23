@@ -1,10 +1,34 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { blogPosts, formatBlogDate } from '../data/blog.js';
+import { formatBlogDate } from '../data/blog.js';
+import { useSiteData } from '../site/SiteContext.jsx';
+import imgCustom from '../assets/images/blog/custom-software.jpg';
+import imgIntegration from '../assets/images/blog/system-integration.jpg';
+import imgCloud from '../assets/images/blog/cloud-deployment.jpg';
+import imgAdoption from '../assets/images/blog/software-adoption.jpg';
+import imgSecurity from '../assets/images/blog/app-security.jpg';
+
+const imageFallback = {
+    'custom-vs-off-the-shelf': imgCustom,
+    'system-integration-truth': imgIntegration,
+    'cloud-deployment-checklist': imgCloud,
+    'software-adoption-staff': imgAdoption,
+    'secure-business-apps': imgSecurity,
+    'apis-that-survive': imgIntegration,
+    'tech-debt-business': imgCustom,
+    'choosing-software-partner': imgAdoption,
+    'data-backup-reality': imgCloud,
+    'role-based-access': imgSecurity,
+    'go-live-playbook': imgAdoption,
+    'observability-basics': imgIntegration,
+};
 
 export default function BlogPost({ post }) {
+    const site = useSiteData();
     const ref = useRef(null);
-    const others = blogPosts.filter((p) => p.id !== post.id).slice(0, 3);
+    const image = post.image || imageFallback[post.id];
+    const body = Array.isArray(post.body) ? post.body : [];
+    const others = (site.blogPosts || []).filter((p) => p.id !== post.id).slice(0, 3);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -24,7 +48,7 @@ export default function BlogPost({ post }) {
 
     return (
         <section className="blog-post" ref={ref} style={{ '--bc': post.accent }}>
-            <div className="blog-post__hero" style={{ backgroundImage: `url(${post.image})` }}>
+            <div className="blog-post__hero" style={image ? { backgroundImage: `url(${image})` } : undefined}>
                 <div className="blog-post__hero-shade" />
                 <div className="blog-post__hero-inner">
                     <a className="blog-post__back blog-post__back--light" href="#/blog">
@@ -47,7 +71,7 @@ export default function BlogPost({ post }) {
                 <p className="blog-post__lead">{post.excerpt}</p>
 
                 <article className="blog-post__body">
-                    {post.body.map((paragraph) => (
+                    {body.map((paragraph) => (
                         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                     ))}
                 </article>
@@ -67,15 +91,18 @@ export default function BlogPost({ post }) {
                             <a href="#/blog">View all</a>
                         </div>
                         <div className="blog-post__more-list">
-                            {others.map((item) => (
-                                <a key={item.id} href={`#/blog/${item.id}`} style={{ '--bc': item.accent }}>
-                                    <img className="blog-post__more-thumb" src={item.image} alt="" />
-                                    <span className="blog-post__more-copy">
-                                        <span className="blog-post__more-cat">{item.category}</span>
-                                        <strong>{item.title}</strong>
-                                    </span>
-                                </a>
-                            ))}
+                            {others.map((item) => {
+                                const thumb = item.image || imageFallback[item.id];
+                                return (
+                                    <a key={item.id} href={`#/blog/${item.id}`} style={{ '--bc': item.accent }}>
+                                        {thumb ? <img className="blog-post__more-thumb" src={thumb} alt="" /> : null}
+                                        <span className="blog-post__more-copy">
+                                            <span className="blog-post__more-cat">{item.category}</span>
+                                            <strong>{item.title}</strong>
+                                        </span>
+                                    </a>
+                                );
+                            })}
                         </div>
                     </div>
                 )}
