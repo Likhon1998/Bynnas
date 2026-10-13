@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-CWyOCqq-.css",
+    "file": "assets/app-Bc6IhSww.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -67,12 +67,12 @@
     "src": "resources/js/vrx/assets/images/webpos-face.png"
   },
   "resources/js/vrx/main.jsx": {
-    "file": "assets/main-DFtwVvhI.js",
+    "file": "assets/main-CeZ0-yBS.js",
     "name": "main",
     "src": "resources/js/vrx/main.jsx",
     "isEntry": true,
     "css": [
-      "assets/main-DMtOl9vo.css"
+      "assets/main-Bmg2cq4s.css"
     ],
     "assets": [
       "assets/custom-software-B-EuMC3J.jpg",

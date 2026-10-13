@@ -30,8 +30,7 @@
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
 }
 
-.fi-header-heading,
-.bynnas-login__mark {
+.fi-header-heading {
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
     letter-spacing: -0.03em;
 }
@@ -61,6 +60,14 @@
 .fi-sidebar-nav .fi-sidebar-item-label,
 .fi-sidebar-group-label {
     color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.fi-sidebar .fi-logo img,
+.fi-simple-layout .fi-logo img {
+    height: 2.05rem;
+    width: auto;
+    max-height: 2.15rem;
+    object-fit: contain;
 }
 
 .fi-sidebar-group-label {
@@ -97,17 +104,11 @@
 }
 
 .bynnas-brand-mark {
-    display: inline-flex;
-    height: 2rem;
-    width: 2rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.7rem;
-    background: linear-gradient(145deg, #818cf8, #6366f1 55%, #7c3aed);
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 800;
-    box-shadow: 0 8px 18px -10px rgba(99, 102, 241, 0.9);
+    display: block;
+    height: 2.05rem;
+    width: 2.05rem;
+    object-fit: contain;
+    flex: none;
 }
 
 .bynnas-brand-name {
@@ -218,18 +219,12 @@
 }
 
 .bynnas-login-hero__mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.1rem;
-    height: 3.1rem;
-    margin-bottom: 1.35rem;
-    border-radius: 0.95rem;
-    background: linear-gradient(145deg, #e07a42, #c45c26 42%, #a84616);
-    color: #fff;
-    font-size: 1.35rem;
-    font-weight: 800;
-    box-shadow: 0 16px 32px -16px rgba(196, 92, 38, 0.9);
+    display: block;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-bottom: 1.15rem;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 28px rgba(124, 58, 237, 0.35));
 }
 
 .bynnas-login-hero__brand {
@@ -311,17 +306,10 @@
 
 .bynnas-login__mark {
     display: none;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.7rem;
+    height: 2.7rem;
     margin-bottom: 1.1rem;
-    border-radius: 0.8rem;
-    background: linear-gradient(145deg, #e07a42, #c45c26 42%, #a84616);
-    color: #fff;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 1.15rem;
-    font-weight: 800;
-    align-items: center;
-    justify-content: center;
+    object-fit: contain;
 }
 
 .bynnas-login__eyebrow {
@@ -400,7 +388,7 @@
     }
 
     .bynnas-login__mark {
-        display: inline-flex;
+        display: block;
     }
 
     .fi-body:has(.bynnas-login-hero) .fi-simple-main {

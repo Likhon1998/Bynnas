@@ -184,16 +184,7 @@ export default function Navigation({ home }) {
                     }}
                 >
                     <span className="vrx-nav__hex" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-                            <defs>
-                                <linearGradient id="hexg" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stopColor="#22d3ee" />
-                                    <stop offset="50%" stopColor="#818cf8" />
-                                    <stop offset="100%" stopColor="#f472b6" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M16 3 L28 10 V22 L16 29 L4 22 V10 Z" fill="url(#hexg)" />
-                        </svg>
+                        <img src="/images/bynnas-logo.png" alt="" width="32" height="32" />
                     </span>
                     <span className="vrx-nav__word">{brand}</span>
                 </a>

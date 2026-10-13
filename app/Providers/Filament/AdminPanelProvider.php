@@ -30,8 +30,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Bynnas Admin')
+            ->favicon(asset('images/bynnas-logo.png'))
             ->brandLogo(fn () => view('filament.components.brand'))
-            ->brandLogoHeight('2rem')
+            ->brandLogoHeight('2.15rem')
             ->colors([
                 'danger' => Color::Rose,
                 'gray' => Color::Slate,

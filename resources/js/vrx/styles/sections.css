@@ -51,9 +51,12 @@
     box-shadow: var(--shadow);
 }
 
-.vrx-nav__hex svg {
-    width: 28px;
-    height: 28px;
+.vrx-nav__hex svg,
+.vrx-nav__hex img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    object-fit: contain;
 }
 
 .vrx-nav__word {
@@ -254,10 +257,11 @@
 }
 
 .vrx-nav__hex {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     display: grid;
     place-items: center;
+    flex: none;
 }
 
 .vrx-nav__toggle,
@@ -2052,10 +2056,24 @@
 }
 
 .footer__word {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     margin: 0 0 10px;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.1em;
+    color: #fff;
+}
+
+.footer__word img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex: none;
+}
+
+.footer__word span {
     background: linear-gradient(90deg, #06b6d4, #7c3aed);
     -webkit-background-clip: text;
     background-clip: text;

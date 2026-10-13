@@ -18,7 +18,10 @@ export default function Footer() {
         <footer id="contact" className="footer">
             <div className="footer__inner">
                 <div className="footer__brand">
-                    <p className="footer__word">{brand.name || 'BYNNAS'}</p>
+                    <p className="footer__word">
+                        <img src="/images/bynnas-logo.png" alt="" width="36" height="36" />
+                        <span>{brand.name || 'BYNNAS'}</span>
+                    </p>
                     <p className="footer__web">
                         {brand.tagline || 'Bynnas IT Solutions provides operational software for retail, hospitality, pharmacy, and transport organizations.'}
                     </p>

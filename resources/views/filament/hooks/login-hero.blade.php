@@ -3,7 +3,7 @@
         <div class="bynnas-login-hero__glow" aria-hidden="true"></div>
         <div class="bynnas-login-hero__grid" aria-hidden="true"></div>
         <div class="bynnas-login-hero__inner">
-            <div class="bynnas-login-hero__mark">B</div>
+            <img class="bynnas-login-hero__mark" src="{{ asset('images/bynnas-logo.png') }}" alt="Bynnas" width="72" height="72">
             <p class="bynnas-login-hero__brand">Bynnas</p>
             <h1>A calm desk for the live site.</h1>
             <p>Sign in to edit products, articles, and the words visitors see.</p>
