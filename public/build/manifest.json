@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Bc6IhSww.css",
+    "file": "assets/app-D6NSBqgO.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,6 +13,54 @@
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
+  },
+  "resources/js/vrx/assets/images/about/code-review.jpg": {
+    "file": "assets/code-review-xRszmBo3.jpg",
+    "src": "resources/js/vrx/assets/images/about/code-review.jpg"
+  },
+  "resources/js/vrx/assets/images/about/dev-pair.jpg": {
+    "file": "assets/dev-pair-Dk9ykHEY.jpg",
+    "src": "resources/js/vrx/assets/images/about/dev-pair.jpg"
+  },
+  "resources/js/vrx/assets/images/about/focus-dev.jpg": {
+    "file": "assets/focus-dev-DjwkLipM.jpg",
+    "src": "resources/js/vrx/assets/images/about/focus-dev.jpg"
+  },
+  "resources/js/vrx/assets/images/about/handshake.jpg": {
+    "file": "assets/handshake-D1dGWPiA.jpg",
+    "src": "resources/js/vrx/assets/images/about/handshake.jpg"
+  },
+  "resources/js/vrx/assets/images/about/laptop-work.jpg": {
+    "file": "assets/laptop-work--y9WbX4s.jpg",
+    "src": "resources/js/vrx/assets/images/about/laptop-work.jpg"
+  },
+  "resources/js/vrx/assets/images/about/meeting-board.jpg": {
+    "file": "assets/meeting-board-CvSXB-vD.jpg",
+    "src": "resources/js/vrx/assets/images/about/meeting-board.jpg"
+  },
+  "resources/js/vrx/assets/images/about/office-desk.jpg": {
+    "file": "assets/office-desk-DYjn1G9X.jpg",
+    "src": "resources/js/vrx/assets/images/about/office-desk.jpg"
+  },
+  "resources/js/vrx/assets/images/about/open-office.jpg": {
+    "file": "assets/open-office-C5CQH3FH.jpg",
+    "src": "resources/js/vrx/assets/images/about/open-office.jpg"
+  },
+  "resources/js/vrx/assets/images/about/standup.jpg": {
+    "file": "assets/standup-B5Xq6iUf.jpg",
+    "src": "resources/js/vrx/assets/images/about/standup.jpg"
+  },
+  "resources/js/vrx/assets/images/about/team-collab.jpg": {
+    "file": "assets/team-collab-A9F8B0ab.jpg",
+    "src": "resources/js/vrx/assets/images/about/team-collab.jpg"
+  },
+  "resources/js/vrx/assets/images/about/team-smile.jpg": {
+    "file": "assets/team-smile-DPtfg8_b.jpg",
+    "src": "resources/js/vrx/assets/images/about/team-smile.jpg"
+  },
+  "resources/js/vrx/assets/images/about/workshop.jpg": {
+    "file": "assets/workshop--Bd_WZfR.jpg",
+    "src": "resources/js/vrx/assets/images/about/workshop.jpg"
   },
   "resources/js/vrx/assets/images/blog/app-security.jpg": {
     "file": "assets/app-security-DmSUPx2q.jpg",
@@ -34,45 +82,81 @@
     "file": "assets/system-integration-BEFSyuAx.jpg",
     "src": "resources/js/vrx/assets/images/blog/system-integration.jpg"
   },
-  "resources/js/vrx/assets/images/client-akhitelecom.png": {
-    "file": "assets/client-akhitelecom-CwYaYZEw.png",
-    "src": "resources/js/vrx/assets/images/client-akhitelecom.png"
+  "resources/js/vrx/assets/images/clients/anchor.png": {
+    "file": "assets/anchor-BCHl5VBk.png",
+    "src": "resources/js/vrx/assets/images/clients/anchor.png"
   },
-  "resources/js/vrx/assets/images/footer-ops-hands.png": {
-    "file": "assets/footer-ops-hands-0XICjylk.png",
-    "src": "resources/js/vrx/assets/images/footer-ops-hands.png"
+  "resources/js/vrx/assets/images/clients/at-tech.png": {
+    "file": "assets/at-tech-CbFmHZqk.png",
+    "src": "resources/js/vrx/assets/images/clients/at-tech.png"
   },
-  "resources/js/vrx/assets/images/hero-ai-core.png": {
-    "file": "assets/hero-ai-core-CyLkXOKp.png",
-    "src": "resources/js/vrx/assets/images/hero-ai-core.png"
+  "resources/js/vrx/assets/images/clients/bloom.png": {
+    "file": "assets/bloom-b8tbMPgM.png",
+    "src": "resources/js/vrx/assets/images/clients/bloom.png"
   },
-  "resources/js/vrx/assets/images/hero-luxury-core.png": {
-    "file": "assets/hero-luxury-core-DBj5adT5.png",
-    "src": "resources/js/vrx/assets/images/hero-luxury-core.png"
+  "resources/js/vrx/assets/images/clients/mg.png": {
+    "file": "assets/mg-Do0C-90F.png",
+    "src": "resources/js/vrx/assets/images/clients/mg.png"
   },
-  "resources/js/vrx/assets/images/ops-woman.png": {
-    "file": "assets/ops-woman-BLuipK6G.png",
-    "src": "resources/js/vrx/assets/images/ops-woman.png"
+  "resources/js/vrx/assets/images/clients/veenso.png": {
+    "file": "assets/veenso-DTk60PT4.png",
+    "src": "resources/js/vrx/assets/images/clients/veenso.png"
   },
-  "resources/js/vrx/assets/images/product-pos.png": {
-    "file": "assets/product-pos-BkK2kI4e.png",
-    "src": "resources/js/vrx/assets/images/product-pos.png"
+  "resources/js/vrx/assets/images/products/audit.png": {
+    "file": "assets/audit-B9p-NKV1.png",
+    "src": "resources/js/vrx/assets/images/products/audit.png"
   },
-  "resources/js/vrx/assets/images/restora-face.png": {
-    "file": "assets/restora-face-CUPxblTg.png",
-    "src": "resources/js/vrx/assets/images/restora-face.png"
+  "resources/js/vrx/assets/images/products/hospital.png": {
+    "file": "assets/hospital-UpEWj1A5.png",
+    "src": "resources/js/vrx/assets/images/products/hospital.png"
   },
-  "resources/js/vrx/assets/images/webpos-face.png": {
-    "file": "assets/webpos-face-B3E0UMpN.png",
-    "src": "resources/js/vrx/assets/images/webpos-face.png"
+  "resources/js/vrx/assets/images/products/online.png": {
+    "file": "assets/online-zbiF22tl.png",
+    "src": "resources/js/vrx/assets/images/products/online.png"
+  },
+  "resources/js/vrx/assets/images/products/restora.png": {
+    "file": "assets/restora-DFyf9Dsd.png",
+    "src": "resources/js/vrx/assets/images/products/restora.png"
+  },
+  "resources/js/vrx/assets/images/products/trade.png": {
+    "file": "assets/trade-DhsFc3p4.png",
+    "src": "resources/js/vrx/assets/images/products/trade.png"
+  },
+  "resources/js/vrx/assets/images/products/veenso.png": {
+    "file": "assets/veenso-B6yYveQS.png",
+    "src": "resources/js/vrx/assets/images/products/veenso.png"
+  },
+  "resources/js/vrx/assets/images/suite/audit.jpg": {
+    "file": "assets/audit-BG7wqC0K.jpg",
+    "src": "resources/js/vrx/assets/images/suite/audit.jpg"
+  },
+  "resources/js/vrx/assets/images/suite/hospital.jpg": {
+    "file": "assets/hospital-CHCrlKr-.jpg",
+    "src": "resources/js/vrx/assets/images/suite/hospital.jpg"
+  },
+  "resources/js/vrx/assets/images/suite/online.jpg": {
+    "file": "assets/online-Bhjtp0m-.jpg",
+    "src": "resources/js/vrx/assets/images/suite/online.jpg"
+  },
+  "resources/js/vrx/assets/images/suite/restora.jpg": {
+    "file": "assets/restora-_iGmoR2A.jpg",
+    "src": "resources/js/vrx/assets/images/suite/restora.jpg"
+  },
+  "resources/js/vrx/assets/images/suite/trade.jpg": {
+    "file": "assets/trade-qNLBAoRI.jpg",
+    "src": "resources/js/vrx/assets/images/suite/trade.jpg"
+  },
+  "resources/js/vrx/assets/images/suite/veenso.jpg": {
+    "file": "assets/veenso-BvX-4ma9.jpg",
+    "src": "resources/js/vrx/assets/images/suite/veenso.jpg"
   },
   "resources/js/vrx/main.jsx": {
-    "file": "assets/main-CeZ0-yBS.js",
+    "file": "assets/main-CSb_7tNT.js",
     "name": "main",
     "src": "resources/js/vrx/main.jsx",
     "isEntry": true,
     "css": [
-      "assets/main-Bmg2cq4s.css"
+      "assets/main-CXp6pePT.css"
     ],
     "assets": [
       "assets/custom-software-B-EuMC3J.jpg",
@@ -80,14 +164,35 @@
       "assets/cloud-deployment-7Lpo0ju7.jpg",
       "assets/software-adoption-Cys-OjtA.jpg",
       "assets/app-security-DmSUPx2q.jpg",
-      "assets/restora-face-CUPxblTg.png",
-      "assets/webpos-face-B3E0UMpN.png",
-      "assets/product-pos-BkK2kI4e.png",
-      "assets/hero-luxury-core-DBj5adT5.png",
-      "assets/ops-woman-BLuipK6G.png",
-      "assets/footer-ops-hands-0XICjylk.png",
-      "assets/client-akhitelecom-CwYaYZEw.png",
-      "assets/hero-ai-core-CyLkXOKp.png"
+      "assets/team-collab-A9F8B0ab.jpg",
+      "assets/dev-pair-Dk9ykHEY.jpg",
+      "assets/office-desk-DYjn1G9X.jpg",
+      "assets/standup-B5Xq6iUf.jpg",
+      "assets/laptop-work--y9WbX4s.jpg",
+      "assets/meeting-board-CvSXB-vD.jpg",
+      "assets/code-review-xRszmBo3.jpg",
+      "assets/team-smile-DPtfg8_b.jpg",
+      "assets/workshop--Bd_WZfR.jpg",
+      "assets/focus-dev-DjwkLipM.jpg",
+      "assets/handshake-D1dGWPiA.jpg",
+      "assets/open-office-C5CQH3FH.jpg",
+      "assets/hospital-CHCrlKr-.jpg",
+      "assets/online-Bhjtp0m-.jpg",
+      "assets/trade-qNLBAoRI.jpg",
+      "assets/audit-BG7wqC0K.jpg",
+      "assets/restora-_iGmoR2A.jpg",
+      "assets/veenso-BvX-4ma9.jpg",
+      "assets/at-tech-CbFmHZqk.png",
+      "assets/mg-Do0C-90F.png",
+      "assets/anchor-BCHl5VBk.png",
+      "assets/bloom-b8tbMPgM.png",
+      "assets/veenso-DTk60PT4.png",
+      "assets/hospital-UpEWj1A5.png",
+      "assets/online-zbiF22tl.png",
+      "assets/trade-DhsFc3p4.png",
+      "assets/audit-B9p-NKV1.png",
+      "assets/restora-DFyf9Dsd.png",
+      "assets/veenso-B6yYveQS.png"
     ]
   }
 }

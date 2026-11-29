@@ -5,8 +5,16 @@ import { blogPosts as staticBlog } from '../data/blog.js';
 const SiteContext = createContext(null);
 
 const fallback = {
-    brand: { name: 'BYNNAS', tagline: 'Bynnas IT Solutions provides operational software for retail, hospitality, pharmacy, and transport organizations.' },
-    seo: { title: 'Bynnas — IT Solutions', description: '' },
+    brand: {
+        name: 'BYNNAS',
+        tagline: 'Live platforms for healthcare, commerce, B2B sales, audit, hospitality, and brands — designed, delivered, and supported in production.',
+        story_title: 'We design, deliver, and support software that keeps operations running.',
+        story_lead: 'Bynnas partners with growing organizations to build production systems around real workflows — then remains accountable after go-live.',
+    },
+    seo: {
+        title: 'Bynnas — IT Solutions',
+        description: 'Bynnas builds live platforms for hospitals, online commerce, B2B trade, audit operations, restaurants, and professional portfolios.',
+    },
     hero: {},
     process: {},
     mission: {},
@@ -18,8 +26,7 @@ const fallback = {
     nav: [
         { label: 'What We Do', href: '#what-we-do' },
         { label: 'Process', href: '#process' },
-        { label: 'Products', href: '#suite', dropdown: true },
-        { label: 'Achievements', href: '#achievements' },
+        { label: 'Our Solutions', href: '#suite', dropdown: true },
         { label: 'Clients', href: '#clients' },
         { label: 'Blog', href: '#/blog' },
         { label: 'Contact', href: '#contact' },

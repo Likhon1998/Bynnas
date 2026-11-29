@@ -9,40 +9,41 @@
             $pageDescription = data_get($site, 'seo.description') ?: '';
             $manifestPath = public_path('build/manifest.json');
             $manifest = file_exists($manifestPath) ? json_decode(file_get_contents($manifestPath), true) : [];
-            $entry = $manifest['resources/js/vrx/main.jsx'] ?? null;
+            $entry = $manifest['resources/js/vrx/main.jsx']
+                ?? collect($manifest)->first(fn ($item, $key) => str_ends_with((string) $key, 'resources/js/vrx/main.jsx')
+                    || str_ends_with((string) ($item['src'] ?? ''), 'resources/js/vrx/main.jsx'));
         @endphp
         <title>{{ $pageTitle }}</title>
-        <link rel="icon" href="{{ asset('images/bynnas-logo.png') }}" type="image/png">
-        <link rel="apple-touch-icon" href="{{ asset('images/bynnas-logo.png') }}">
+        <link rel="icon" href="{{ asset('images/bynnas-logo.png') }}?v=12" type="image/png">
+        <link rel="apple-touch-icon" href="{{ asset('images/bynnas-logo.png') }}?v=12">
         @if ($pageDescription)
             <meta name="description" content="{{ $pageDescription }}">
         @endif
         <style>
-            html, body, #root { margin: 0; min-height: 100%; background: #ffffff; color: #111827; font-family: 'DM Sans', system-ui, sans-serif; }
-            .boot { padding: 48px 24px; text-align: center; letter-spacing: .1em; font-weight: 700; }
-            .boot img { display: block; width: 56px; height: 56px; margin: 0 auto 14px; }
+            html, body, #root { margin: 0; min-height: 100%; background: #ffffff; color: #0f172a; font-family: 'Manrope', system-ui, sans-serif; }
+            .boot { padding: 48px 24px; text-align: center; letter-spacing: .08em; font-weight: 700; font-family: 'Outfit', system-ui, sans-serif; }
+            .boot img { display: block; width: 180px; height: auto; margin: 0 auto 14px; }
         </style>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
         @if ($entry)
             @foreach ($entry['css'] ?? [] as $css)
-                <link rel="stylesheet" href="/build/{{ $css }}">
+                <link rel="stylesheet" href="/build/{{ $css }}?v={{ filemtime(public_path('build/'.$css)) }}">
             @endforeach
         @endif
     </head>
     <body>
         <div id="root">
             <p class="boot">
-                <img src="{{ asset('images/bynnas-logo.png') }}" alt="Bynnas" width="56" height="56">
-                {{ data_get($site, 'brand.name', 'BYNNAS') }}
+                <img src="{{ asset('images/bynnas-logo.png') }}?v=12" alt="Bynnas" width="64" height="64" style="width:64px;height:64px;margin:0 auto 14px">
             </p>
         </div>
         <script>
             window.__BYNNAS_SITE__ = @json($site);
         </script>
         @if ($entry)
-            <script type="module" src="/build/{{ $entry['file'] }}"></script>
+            <script type="module" src="/build/{{ $entry['file'] }}?v={{ filemtime(public_path('build/'.$entry['file'])) }}"></script>
         @else
             <p class="boot">Build missing. Run npm run build.</p>
         @endif

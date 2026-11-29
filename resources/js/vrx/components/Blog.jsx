@@ -14,9 +14,9 @@ export default function Blog() {
             <div className="section-wrap">
                 <div className="blog__head">
                     <span className="section-kicker">{blog.kicker || 'Insights'}</span>
-                    <h2 className="blog__title">{blog.title || 'From the Bynnas desk'}</h2>
+                    <h2 className="blog__title">{blog.title || 'Notes from delivery'}</h2>
                     <p className="blog__sub">
-                        {blog.subtitle || 'Short, practical notes on software, cloud, integration, and delivery.'}
+                        {blog.subtitle || 'Practical guidance on software, integration, cloud, and operational technology.'}
                     </p>
                 </div>
 

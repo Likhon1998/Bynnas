@@ -44,8 +44,7 @@ export function parseHash() {
     const raw = (window.location.hash || '').replace(/^#\/?/, '');
     const [kind, slug] = raw.split('/').filter(Boolean);
     if (kind === 'products' && slug) {
-        const alias = slug === 'restora' ? 'restors' : slug;
-        return { type: 'product', slug: alias };
+        return { type: 'product', slug };
     }
     if (kind === 'do' && slug) return { type: 'do', slug };
     if (kind === 'blog' && slug) return { type: 'blog', slug };

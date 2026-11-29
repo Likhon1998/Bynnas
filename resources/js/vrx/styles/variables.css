@@ -1,9 +1,13 @@
 :root {
     --bg: #ffffff;
-    --bg-deep: #f9fafb;
-    --bg-soft: #f3f4f6;
+    --bg-deep: #f8fafc;
+    --bg-soft: #f1f5f9;
     --bg-card: #ffffff;
     --surface: #ffffff;
+    --pearl: #f8fafc;
+    --ivory: #ffffff;
+    --ink: #0f2a3d;
+    --brand-blue: #2e31ff;
 
     --line: #e5e7eb;
     --line-strong: #d1d5db;
@@ -12,36 +16,40 @@
     --muted: #6b7280;
     --muted-soft: #9ca3af;
 
-    /* Gradient palette */
-    --cyan:    #06b6d4;
+    /* Logo-aligned palette: electric violet → indigo → neon magenta */
+    --cyan:    #3b82f6;
     --violet:  #7c3aed;
-    --rose:    #ec4899;
+    --magenta: #c026d3;
+    --rose:    #d946ef;
+    --indigo:  #4338ca;
     --amber:   #f59e0b;
     --lime:    #10b981;
 
-    --g-brand: linear-gradient(135deg, #06b6d4 0%, #7c3aed 50%, #ec4899 100%);
-    --g-cta:   linear-gradient(90deg, #7c3aed 0%, #6366f1 50%, #7c3aed 100%);
-    --g-hero:  linear-gradient(90deg, #06b6d4, #7c3aed, #ec4899, #06b6d4);
+    --g-brand: linear-gradient(135deg, #2e31ff 0%, #7c3aed 48%, #d946ef 100%);
+    --g-cta:   linear-gradient(90deg, #2e31ff 0%, #7c3aed 48%, #d946ef 100%);
+    --g-hero:  linear-gradient(90deg, #2e31ff, #7c3aed, #d946ef, #2e31ff);
     --g-card:  linear-gradient(145deg, #ffffff 0%, #f9fafb 100%);
 
     --accent:       #7c3aed;
-    --accent-light: #8b5cf6;
-    --accent-cyan:  #06b6d4;
+    --accent-light: #a855f7;
+    --accent-cyan:  #3b82f6;
+    --accent-magenta: #c026d3;
 
-    --navy: #111827;
+    --navy: #0b1020;
 
     --shadow:    0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.07);
     --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.09);
-    --shadow-glow-violet: 0 8px 28px rgba(124, 58, 237, 0.2);
-    --shadow-glow-cyan:   0 8px 28px rgba(6, 182, 212, 0.16);
+    --shadow-glow-violet: 0 8px 28px rgba(124, 58, 237, 0.28);
+    --shadow-glow-cyan:   0 8px 28px rgba(59, 130, 246, 0.2);
 
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-xl: 22px;
 
-    --font: 'DM Sans', system-ui, sans-serif;
+    --font: 'Manrope', system-ui, sans-serif;
+    --font-display: 'Outfit', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Consolas', monospace;
     --max: 1120px;
 }

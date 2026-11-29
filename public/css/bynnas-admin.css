@@ -105,10 +105,11 @@
 
 .bynnas-brand-mark {
     display: block;
-    height: 2.05rem;
-    width: 2.05rem;
+    height: 2.35rem;
+    width: 2.35rem;
     object-fit: contain;
     flex: none;
+    filter: drop-shadow(0 8px 16px rgba(124, 58, 237, 0.35));
 }
 
 .bynnas-brand-name {

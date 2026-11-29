@@ -4,12 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './components/Navigation.jsx';
 import Hero from './components/Hero.jsx';
 import Process from './components/Process.jsx';
+import AboutCompany from './components/AboutCompany.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import ProductShowcase from './components/ProductShowcase.jsx';
-import MissionVision from './components/MissionVision.jsx';
 import Achievements from './components/Achievements.jsx';
 import Clients from './components/Clients.jsx';
-import Blog from './components/Blog.jsx';
+import OfficeInvite from './components/OfficeInvite.jsx';
 import BlogIndex from './components/BlogIndex.jsx';
 import BlogPost from './components/BlogPost.jsx';
 import DetailPage from './components/DetailPage.jsx';
@@ -49,25 +49,61 @@ export default function App() {
         const hash = window.location.hash || '';
         if (!hash || hash.startsWith('#/')) return undefined;
         const id = hash.slice(1);
+        if (!id) return undefined;
+
+        let cancelled = false;
+        const scrollToSection = () => {
+            if (cancelled) return;
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return true;
+            }
+            return false;
+        };
+
+        // Wait until home sections mount after leaving a product/blog route.
         const frame = window.requestAnimationFrame(() => {
-            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (scrollToSection()) return;
+            window.setTimeout(scrollToSection, 80);
+            window.setTimeout(scrollToSection, 220);
         });
-        return () => window.cancelAnimationFrame(frame);
+
+        return () => {
+            cancelled = true;
+            window.cancelAnimationFrame(frame);
+        };
     }, [route]);
 
     useEffect(() => {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (route.type !== 'home') return undefined;
+
+        let cancelled = false;
         const ctx = gsap.context(() => {
             if (!reduced) {
                 initScrollAnimations();
                 initParallax();
             }
         }, rootRef);
-        return () => ctx.revert();
+
+        const refresh = () => {
+            if (!cancelled) ScrollTrigger.refresh();
+        };
+        const timer = window.setTimeout(refresh, 120);
+        window.addEventListener('load', refresh);
+        document.fonts?.ready?.then(refresh);
+
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timer);
+            window.removeEventListener('load', refresh);
+            ctx.revert();
+            ScrollTrigger.getAll().forEach((t) => t.kill());
+        };
     }, [route]);
 
-    const product = route.type === 'product' ? products.find((p) => p.id === route.slug || (route.slug === 'restora' && p.id === 'restors')) : null;
+    const product = route.type === 'product' ? products.find((p) => p.id === route.slug) : null;
     const service = route.type === 'do' ? services.find((p) => p.id === route.slug) : null;
     const article = route.type === 'blog' ? blogPosts.find((p) => p.id === route.slug) : null;
     const showBlogList = route.type === 'blog-list';
@@ -81,13 +117,13 @@ export default function App() {
                 {isHome && (
                     <>
                         <Hero />
-                        <ProductShowcase />
+                        <AboutCompany />
                         <ExperienceSection />
+                        <ProductShowcase />
                         <Process />
-                        <MissionVision />
                         <Achievements />
                         <Clients />
-                        <Blog />
+                        <OfficeInvite />
                     </>
                 )}
                 {product && <DetailPage kind="product" item={product} siblings={products} />}

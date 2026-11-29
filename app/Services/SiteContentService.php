@@ -71,6 +71,7 @@ class SiteContentService
             'win' => $p->win,
             'accent' => $p->accent,
             'image' => $p->imageUrl(),
+            'url' => $p->url,
             'sections' => $p->sections ?? [],
             'points' => $p->points ?? [],
         ];

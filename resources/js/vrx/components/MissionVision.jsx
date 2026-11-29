@@ -16,10 +16,10 @@ export default function MissionVision() {
         <section id="mission" className="mission">
             <div className="mission-band">
                 <div className="mission-copy">
-                    <h2>{mission.title || 'Ready to talk?'}</h2>
-                    <p>{mission.description || "Tell us what you're working with. We'll figure out how Bynnas fits."}</p>
+                    <h2>{mission.title || 'Let’s discuss your next system.'}</h2>
+                    <p>{mission.description || 'Share your operational priorities. We will outline a practical path from requirements to production.'}</p>
                     <a className="cta cta--white" href={mission.cta_href || '#contact'}>
-                        {mission.cta_label || 'Get in touch'}
+                        {mission.cta_label || 'Contact us'}
                     </a>
                 </div>
                 <div className="mission-metrics" data-mission>

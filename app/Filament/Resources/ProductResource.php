@@ -56,6 +56,10 @@ class ProductResource extends Resource
                             ->directory('products')
                             ->disk('public')
                             ->columnSpanFull(),
+                        Forms\Components\TextInput::make('url')
+                            ->label('Live site URL')
+                            ->url()
+                            ->columnSpanFull(),
                         Forms\Components\Toggle::make('featured')->label('Featured')->default(false),
                         Forms\Components\Toggle::make('is_published')->label('Published')->default(true),
                         Forms\Components\TextInput::make('sort_order')->label('Order')->numeric()->default(0),

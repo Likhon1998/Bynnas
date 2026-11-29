@@ -1,4 +1,3 @@
-import akhiLogo from '../assets/images/client-akhitelecom.png';
 import { useSiteData } from '../site/SiteContext.jsx';
 
 const Stars = ({ count = 5 }) => (
@@ -25,21 +24,14 @@ export default function Clients() {
                 color: '#f59e0b',
             },
         ];
-    const logos = site.clientLogos?.length
-        ? site.clientLogos.map((l) => ({
-            ...l,
-            image: l.image || (l.name?.toLowerCase().includes('akhi') ? akhiLogo : null),
-        }))
-        : [{ name: 'AKHI TELECOM', image: akhiLogo }];
-
     return (
-        <section id="clients" className="clients">
+        <section id="stories" className="clients">
             <div className="section-wrap">
                 <div className="clients__head">
-                    <span className="section-kicker">{clients.kicker || 'Client Stories'}</span>
-                    <h2 className="clients__title">{clients.title || <>Trusted by teams<br />that rely on their software</>}</h2>
+                    <span className="section-kicker">{clients.kicker || 'Client stories'}</span>
+                    <h2 className="clients__title">{clients.title || <>Trusted by teams who<br />depend on their systems</>}</h2>
                     <p className="clients__sub">
-                        {clients.subtitle || 'Real feedback from real operators — not cherry-picked marketing quotes.'}
+                        {clients.subtitle || 'Perspectives from live deployments across healthcare, commerce, audit, and hospitality.'}
                     </p>
                 </div>
 
@@ -62,17 +54,6 @@ export default function Clients() {
                             </div>
                         </article>
                     ))}
-                </div>
-
-                <div className="clients__logos">
-                    <p className="clients__logos-label">{clients.logos_label || 'Our clients include'}</p>
-                    <div className="clients__logos-row">
-                        {logos.filter((l) => l.image).map((logo) => (
-                            <div className="clogo" key={logo.name}>
-                                <img src={logo.image} alt={logo.name} />
-                            </div>
-                        ))}
-                    </div>
                 </div>
             </div>
         </section>

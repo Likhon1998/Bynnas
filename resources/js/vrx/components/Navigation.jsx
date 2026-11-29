@@ -1,48 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { useSiteData } from '../site/SiteContext.jsx';
-
-const productIcons = {
-    restors: (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 11h16v8H4zM7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-    ),
-    webpos: (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-    ),
-    port: (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-    ),
-    pharma: (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-    ),
-    bus: (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="6" width="18" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="7.5" cy="18" r="1.4" fill="currentColor" />
-            <circle cx="16.5" cy="18" r="1.4" fill="currentColor" />
-        </svg>
-    ),
-};
+import {
+    productAccent,
+    productHref,
+    productIcons,
+    productIndustry,
+    productShort,
+} from './ProductIcons.jsx';
 
 const defaultNav = [
-    { href: '#what-we-do', label: 'What We Do' },
+    { href: '#about', label: 'Who We Are' },
     { href: '#process', label: 'Process' },
     { href: '#suite', label: 'Products', dropdown: true },
-    { href: '#achievements', label: 'Achievements' },
     { href: '#clients', label: 'Clients' },
     { href: '#/blog', label: 'Blog' },
     { href: '#contact', label: 'Contact' },
 ];
+
+function displayLabel(label) {
+    if (label === 'What We Do') return 'Who We Are';
+    if (label === 'Our Solutions' || label === 'Products') return 'Products';
+    return label;
+}
 
 export function goTo(href) {
     if (href.startsWith('#/')) {
@@ -60,37 +40,51 @@ export function goTo(href) {
         return;
     }
 
-    window.location.hash = href;
+    // Leaving a product/blog route — jump home first, then land on the section.
+    if (window.location.hash !== href) {
+        window.location.hash = href;
+    } else {
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
 }
 
 function activeFromHash(home) {
     const hash = window.location.hash || '';
     if (hash.startsWith('#/blog')) return 'Blog';
-    if (hash.startsWith('#/products/')) return 'Products';
-    if (!home) return 'What We Do';
-    return 'What We Do';
+    if (hash.startsWith('#/products/') || hash === '#suite') return 'Products';
+    if (hash === '#clients' || hash === '#stories') return 'Clients';
+    if (hash === '#process') return 'Process';
+    if (hash === '#contact') return 'Contact';
+    if (hash === '#about' || hash === '#what-we-do') return 'Who We Are';
+    if (!home) return 'Who We Are';
+    return 'Who We Are';
 }
 
 export default function Navigation({ home }) {
     const site = useSiteData();
     const brand = site.brand?.name || 'BYNNAS';
-    const sectionLinks = (site.nav?.length ? site.nav : defaultNav).map((item) => ({
-        href: item.href,
-        label: item.label,
-        dropdown: item.dropdown || item.label === 'Products',
-    }));
+    const navRef = useRef(null);
+    const sectionLinks = (site.nav?.length ? site.nav : defaultNav).map((item) => {
+        const label = displayLabel(item.label);
+        return {
+            href: item.href,
+            label,
+            dropdown: item.dropdown || label === 'Our Solutions' || label === 'Products' || label === 'Dedicated Products',
+        };
+    });
     const productLinks = (site.products || []).map((p) => ({
         id: p.id,
-        href: `#/products/${p.id === 'restors' ? 'restora' : p.id}`,
-        short: p.short || p.title,
-        blurb: p.industry || p.kicker || '',
-        accent: p.accent || '#7c3aed',
-        icon: productIcons[p.id] || productIcons.webpos,
+        href: productHref(p),
+        short: productShort(p),
+        blurb: productIndustry(p),
+        accent: productAccent(p),
+        icon: productIcons[p.id] || productIcons.hospital,
     }));
 
     const [active, setActive] = useState(() => activeFromHash(home));
     const [open, setOpen] = useState(false);
     const [productsOpen, setProductsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const dropRef = useRef(null);
 
     useEffect(() => {
@@ -105,12 +99,28 @@ export default function Navigation({ home }) {
     }, [home]);
 
     useEffect(() => {
+        let ticking = false;
+        const apply = () => {
+            setScrolled(window.scrollY > 18);
+            ticking = false;
+        };
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(apply);
+        };
+        apply();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    useEffect(() => {
         if (!home) return undefined;
         const idToLabel = {
-            'what-we-do': 'What We Do',
+            about: 'Who We Are',
+            'what-we-do': 'Who We Are',
             process: 'Process',
             suite: 'Products',
-            achievements: 'Achievements',
             clients: 'Clients',
             contact: 'Contact',
         };
@@ -139,9 +149,14 @@ export default function Navigation({ home }) {
     }, [open]);
 
     useEffect(() => {
+        if (!open) setProductsOpen(false);
+    }, [open]);
+
+    useEffect(() => {
         const onResize = () => {
-            if (window.innerWidth > 767) {
+            if (window.innerWidth > 1023) {
                 setOpen(false);
+                setProductsOpen(false);
             }
         };
         window.addEventListener('resize', onResize);
@@ -150,10 +165,22 @@ export default function Navigation({ home }) {
 
     useEffect(() => {
         const onPointer = (event) => {
-            if (!dropRef.current?.contains(event.target)) setProductsOpen(false);
+            if (!navRef.current?.contains(event.target)) {
+                setProductsOpen(false);
+                if (window.innerWidth <= 1023) setOpen(false);
+                return;
+            }
+            if (productsOpen && dropRef.current && !dropRef.current.contains(event.target)) {
+                setProductsOpen(false);
+            }
         };
         const onKey = (event) => {
-            if (event.key === 'Escape') setProductsOpen(false);
+            if (event.key !== 'Escape') return;
+            if (productsOpen) {
+                setProductsOpen(false);
+                return;
+            }
+            if (open) setOpen(false);
         };
         document.addEventListener('pointerdown', onPointer);
         document.addEventListener('keydown', onKey);
@@ -161,7 +188,46 @@ export default function Navigation({ home }) {
             document.removeEventListener('pointerdown', onPointer);
             document.removeEventListener('keydown', onKey);
         };
-    }, []);
+    }, [open, productsOpen]);
+
+    useEffect(() => {
+        const root = navRef.current;
+        if (!root) return undefined;
+
+        // Keep entrance motion on desktop only — mobile drawer must stay fully opaque/aligned.
+        if (window.matchMedia('(max-width: 1023px)').matches) {
+            gsap.set(root.querySelectorAll('.vrx-nav__brand, .vrx-nav__list > li, .vrx-nav__cta, .vrx-nav__beam'), {
+                clearProps: 'all',
+            });
+            return undefined;
+        }
+
+        const beam = root.querySelector('.vrx-nav__beam');
+        const parts = root.querySelectorAll('.vrx-nav__brand, .vrx-nav__list > li, .vrx-nav__cta');
+        const targets = [...parts, beam].filter(Boolean);
+        const reset = () => gsap.set(targets, { clearProps: 'all' });
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+            reset();
+            return reset;
+        }
+
+        gsap.set(parts, { y: -8, opacity: 0 });
+        if (beam) gsap.set(beam, { scaleX: 0, transformOrigin: 'left center' });
+
+        const tl = gsap.timeline({
+            defaults: { ease: 'power2.out' },
+            onComplete: reset,
+        });
+        tl.to(parts, { y: 0, opacity: 1, duration: 0.7, stagger: 0.03 }, 0.08);
+        if (beam) tl.to(beam, { scaleX: 1, duration: 0.85, ease: 'power2.out' }, 0.2);
+
+        return () => {
+            tl.kill();
+            reset();
+        };
+    }, [home]);
 
     const navigate = (href, label) => {
         setActive(label);
@@ -170,142 +236,147 @@ export default function Navigation({ home }) {
         goTo(href);
     };
 
-    return (
-        <nav className={`vrx-nav${open ? ' is-open' : ''}`} aria-label="Primary">
-            <div className="vrx-nav__mobile-top">
-                <a
-                    className="vrx-nav__brand"
-                    href="#/"
-                    onClick={(event) => {
-                        event.preventDefault();
-                        setOpen(false);
-                        setProductsOpen(false);
-                        goTo(home ? '#home' : '#/');
-                    }}
-                >
-                    <span className="vrx-nav__hex" aria-hidden="true">
-                        <img src="/images/bynnas-logo.png" alt="" width="32" height="32" />
-                    </span>
-                    <span className="vrx-nav__word">{brand}</span>
-                </a>
-                <button
-                    type="button"
-                    className="vrx-nav__toggle"
-                    aria-expanded={open}
-                    aria-controls="vrx-nav-panel"
-                    aria-label={open ? 'Close menu' : 'Open menu'}
-                    onClick={() => {
-                        setOpen((v) => !v);
-                        setProductsOpen(false);
-                    }}
-                >
-                    <span />
-                    <span />
-                    <span />
-                </button>
-            </div>
+    const classes = [
+        'vrx-nav',
+        home ? 'vrx-nav--home' : 'vrx-nav--page',
+        scrolled || !home ? 'is-scrolled' : '',
+        open ? 'is-open' : '',
+    ].filter(Boolean).join(' ');
 
-            <ul id="vrx-nav-panel" className="vrx-nav__list">
-                {sectionLinks.map((item) => {
-                    if (item.dropdown) {
-                        return (
-                            <li
-                                key={item.label}
-                                className={`vrx-nav__item vrx-nav__item--drop${productsOpen ? ' is-open' : ''}`}
-                                ref={dropRef}
-                            >
-                                <button
-                                    type="button"
-                                    className={`vrx-nav__drop-btn${active === 'Products' ? ' is-active' : ''}`}
-                                    aria-expanded={productsOpen}
-                                    aria-haspopup="true"
-                                    onClick={() => setProductsOpen((v) => !v)}
+    return (
+        <nav ref={navRef} className={classes} aria-label="Primary">
+            <div className="vrx-nav__glow" aria-hidden="true" />
+            <div className="vrx-nav__inner">
+                <div className="vrx-nav__mobile-top">
+                    <a
+                        className="vrx-nav__brand"
+                        href="#/"
+                        aria-label={`${brand} IT Solution`}
+                        onClick={(event) => {
+                            event.preventDefault();
+                            setOpen(false);
+                            setProductsOpen(false);
+                            goTo(home ? '#home' : '#/');
+                        }}
+                    >
+                        <img
+                            className="vrx-nav__mark"
+                            src="/images/bynnas-logo.png?v=12"
+                            alt=""
+                            width="40"
+                            height="40"
+                        />
+                        <span className="vrx-nav__wordmark">
+                            <strong>Bynnas</strong>
+                            <em>IT Solution</em>
+                        </span>
+                    </a>
+                    <button
+                        type="button"
+                        className="vrx-nav__toggle"
+                        aria-expanded={open}
+                        aria-controls="vrx-nav-panel"
+                        aria-label={open ? 'Close menu' : 'Open menu'}
+                        onClick={() => {
+                            setOpen((v) => !v);
+                            setProductsOpen(false);
+                        }}
+                    >
+                        <span />
+                        <span />
+                        <span />
+                    </button>
+                </div>
+
+                <ul id="vrx-nav-panel" className="vrx-nav__list">
+                    {sectionLinks.map((item) => {
+                        if (item.dropdown) {
+                            return (
+                                <li
+                                    key={item.label}
+                                    className={`vrx-nav__item vrx-nav__item--drop${productsOpen ? ' is-open' : ''}`}
+                                    ref={dropRef}
                                 >
-                                    Products
-                                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                                        <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </button>
-                                <div className="vrx-nav__menu" role="menu">
-                                    <a
-                                        href="#suite"
-                                        role="menuitem"
-                                        className="vrx-nav__menu-all"
-                                        onClick={(event) => {
-                                            event.preventDefault();
-                                            navigate('#suite', 'Products');
-                                        }}
+                                    <button
+                                        type="button"
+                                        className={`vrx-nav__drop-btn${active === 'Products' || active === 'Our Solutions' ? ' is-active' : ''}`}
+                                        aria-expanded={productsOpen}
+                                        aria-haspopup="true"
+                                        onClick={() => setProductsOpen((v) => !v)}
                                     >
-                                        <span className="vrx-nav__menu-ico vrx-nav__menu-ico--all" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24">
-                                                <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                                                <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                                                <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                                                <rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                                            </svg>
-                                        </span>
-                                        <span className="vrx-nav__menu-copy">
-                                            <strong>All products</strong>
-                                            <span>Browse the full suite</span>
-                                        </span>
-                                    </a>
-                                    <div className="vrx-nav__menu-list">
-                                        {productLinks.map((product) => (
-                                            <a
-                                                key={product.href}
-                                                href={product.href}
-                                                role="menuitem"
-                                                style={{ '--pi': product.accent }}
-                                                onClick={(event) => {
-                                                    event.preventDefault();
-                                                    navigate(product.href, 'Products');
-                                                }}
-                                            >
-                                                <span className="vrx-nav__menu-ico" aria-hidden="true">
-                                                    {product.icon}
-                                                </span>
-                                                <span className="vrx-nav__menu-copy">
-                                                    <strong>{product.short}</strong>
-                                                    <span>{product.blurb}</span>
-                                                </span>
-                                            </a>
-                                        ))}
+                                        Products
+                                        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                                            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </button>
+                                    <div className="vrx-nav__menu" role="menu">
+                                        <a
+                                            href="#suite"
+                                            role="menuitem"
+                                            className="vrx-nav__menu-all"
+                                            onClick={(event) => {
+                                                event.preventDefault();
+                                                navigate('#suite', 'Products');
+                                            }}
+                                        >
+                                            <span className="vrx-nav__menu-ico vrx-nav__menu-ico--all" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24">
+                                                    <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                                                    <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                                                    <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                                                    <rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                                                </svg>
+                                            </span>
+                                            <span className="vrx-nav__menu-copy">
+                                                <strong>All products</strong>
+                                                <span>Six live platforms in one suite</span>
+                                            </span>
+                                        </a>
+                                        <div className="vrx-nav__menu-list">
+                                            {productLinks.map((product) => (
+                                                <a
+                                                    key={product.href}
+                                                    href={product.href}
+                                                    role="menuitem"
+                                                    style={{ '--pi': product.accent }}
+                                                    onClick={(event) => {
+                                                        event.preventDefault();
+                                                        navigate(product.href, 'Products');
+                                                    }}
+                                                >
+                                                    <span className="vrx-nav__menu-ico" aria-hidden="true">
+                                                        {product.icon}
+                                                    </span>
+                                                    <span className="vrx-nav__menu-copy">
+                                                        <strong>{product.short}</strong>
+                                                        <span>{product.blurb}</span>
+                                                    </span>
+                                                </a>
+                                            ))}
+                                        </div>
                                     </div>
-                                </div>
+                                </li>
+                            );
+                        }
+
+                        return (
+                            <li key={item.label}>
+                                <a
+                                    href={item.href}
+                                    className={active === item.label || (item.label === 'Who We Are' && (active === 'Who We Are' || active === 'What We Do')) ? 'is-active' : undefined}
+                                    onClick={(event) => {
+                                        event.preventDefault();
+                                        navigate(item.href, item.label);
+                                    }}
+                                >
+                                    {item.label}
+                                </a>
                             </li>
                         );
-                    }
-
-                    return (
-                        <li key={item.label}>
-                            <a
-                                href={item.href}
-                                className={active === item.label ? 'is-active' : undefined}
-                                onClick={(event) => {
-                                    event.preventDefault();
-                                    navigate(item.href, item.label);
-                                }}
-                            >
-                                {item.label}
-                            </a>
-                        </li>
-                    );
-                })}
-            </ul>
-
-            <a
-                className="vrx-nav__cta"
-                href="#contact"
-                onClick={(event) => {
-                    event.preventDefault();
-                    navigate('#contact', 'Contact');
-                }}
-            >
-                Contact Us
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-            </a>
+                    })}
+                </ul>
+            </div>
+            <span className="vrx-nav__beam" aria-hidden="true" />
         </nav>
     );
 }

@@ -13,7 +13,7 @@ class Product extends Model
 
     protected $fillable = [
         'slug', 'title', 'short_name', 'kicker', 'industry', 'text', 'lead',
-        'hook', 'cta_label', 'win', 'accent', 'icon', 'face', 'image',
+        'hook', 'cta_label', 'win', 'accent', 'icon', 'face', 'image', 'url',
         'sections', 'points', 'featured', 'is_published', 'sort_order',
     ];
 

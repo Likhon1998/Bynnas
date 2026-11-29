@@ -79,16 +79,20 @@ class ManageSiteContent extends Page implements HasForms
                                 Forms\Components\Section::make()
                                     ->columns(2)
                                     ->schema([
-                                        Forms\Components\TextInput::make('hero.title')
-                                            ->label('Title')
+                                        Forms\Components\TextInput::make('hero.line_one')
+                                            ->label('Line 1')
+                                            ->required()
+                                            ->columnSpan(1),
+                                        Forms\Components\TextInput::make('hero.line_two')
+                                            ->label('Line 2')
                                             ->required()
                                             ->columnSpan(1),
                                         Forms\Components\TextInput::make('hero.title_highlight')
-                                            ->label('Highlight')
-                                            ->columnSpan(1),
-                                        Forms\Components\Textarea::make('hero.description')
-                                            ->label('Text')
-                                            ->rows(3)
+                                            ->label('Line 3 (highlight)')
+                                            ->required()
+                                            ->columnSpanFull(),
+                                        Forms\Components\TextInput::make('hero.description')
+                                            ->label('Subline')
                                             ->columnSpanFull(),
                                         Forms\Components\TextInput::make('hero.primary_label')->label('Main button'),
                                         Forms\Components\TextInput::make('hero.primary_href')->label('Main button link'),

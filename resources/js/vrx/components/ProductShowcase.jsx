@@ -1,77 +1,120 @@
 import { useState } from 'react';
 import { useSiteData } from '../site/SiteContext.jsx';
-import restora from '../assets/images/restora-face.png';
-import webpos from '../assets/images/webpos-face.png';
-import pos from '../assets/images/product-pos.png';
-import core from '../assets/images/hero-luxury-core.png';
-import ops from '../assets/images/ops-woman.png';
-import hands from '../assets/images/footer-ops-hands.png';
+import {
+    productAccent,
+    productHref,
+    productIndustry,
+    productShort,
+    productUrl,
+} from './ProductIcons.jsx';
+import imgHospital from '../assets/images/suite/hospital.jpg';
+import imgOnline from '../assets/images/suite/online.jpg';
+import imgTrade from '../assets/images/suite/trade.jpg';
+import imgAudit from '../assets/images/suite/audit.jpg';
+import imgRestora from '../assets/images/suite/restora.jpg';
+import imgVeenso from '../assets/images/suite/veenso.jpg';
 
-const faces = { restora, webpos, pos, core, ops, hands, ai: core };
-
-const icons = {
-    restors: <svg viewBox="0 0 24 24"><path d="M4 11h16v8H4zM7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>,
-    webpos: <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M8 21h8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>,
-    port: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>,
-    pharma: <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>,
-    bus: <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="7" cy="18" r="1.5" /><circle cx="17" cy="18" r="1.5" /></svg>,
+const faceById = {
+    hospital: imgHospital,
+    online: imgOnline,
+    trade: imgTrade,
+    audit: imgAudit,
+    restora: imgRestora,
+    veenso: imgVeenso,
 };
+
+const ORDER = ['hospital', 'online', 'trade', 'audit', 'restora', 'veenso'];
 
 export default function ProductShowcase() {
     const site = useSiteData();
-    const suite = site.suite || {};
-    const products = site.products || [];
-    const [active, setActive] = useState(0);
-    const item = products[active] || products[0];
-    if (!item) return null;
-
-    const accent = item.accent || '#7c3aed';
-    const img = item.image || faces[item.face] || core;
-    const industry = item.industry || item.kicker || 'Product';
+    const fromSite = (site.products || []).filter((p) => ORDER.includes(p.id));
+    const pillars = fromSite.length
+        ? [...fromSite].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
+        : [];
+    const [active, setActive] = useState(null);
 
     return (
         <section id="suite" className="suite">
             <header className="suite__header">
-                <h2>{suite.title || 'Our products'}</h2>
-                <p>{suite.subtitle || 'Five systems. One connected platform. Pick what you need.'}</p>
+                <p className="suite__label">Dedicated Products</p>
+                <h2>Live platforms for healthcare, commerce, sales, audit, hospitality, and brands.</h2>
+                <p className="suite__lead">
+                    Hospital, Online, Trade, Audit, Restora, and Veenso — production systems your teams and customers already use.
+                </p>
             </header>
 
-            <div className="pcard" style={{ '--pa': accent }}>
-                <div className="pcard__sidebar">
-                    <p className="pcard__sidebar-label">Products</p>
-                    {products.map((p, i) => (
-                        <button
-                            key={p.id}
-                            type="button"
-                            className={`pcard__tab${active === i ? ' active' : ''}`}
-                            onClick={() => setActive(i)}
-                            style={{ '--tab': p.accent || '#7c3aed' }}
-                        >
-                            <span className="pcard__tab-icon">{icons[p.id] || icons.webpos}</span>
-                            <div>
-                                <span className="pcard__tab-name">{p.short || p.title}</span>
-                                <span className="pcard__tab-cat">{p.industry || p.kicker}</span>
-                            </div>
-                            <span className="pcard__tab-pip" />
-                        </button>
-                    ))}
-                </div>
+            <div className="suite-pillars" onMouseLeave={() => setActive(null)}>
+                {pillars.map((product, index) => {
+                    const isActive = active === index;
+                    const short = productShort(product);
+                    const industry = productIndustry(product);
+                    const accent = productAccent(product);
+                    const live = productUrl(product);
+                    const detail = productHref(product);
+                    const image = faceById[product.id];
 
-                <div className="pcard__main">
-                    <div className="pcard__photo">
-                        <img src={img} alt={item.title} className="pcard__photo-img" />
-                        <div className="pcard__photo-mask" style={{ '--pa': accent }} />
-                        <span className="pcard__photo-badge" style={{ background: accent }}>{industry}</span>
-                    </div>
-                    <div className="pcard__copy">
-                        <h3 className="pcard__name">{item.title}</h3>
-                        <p className="pcard__desc">{item.text}</p>
-                        <a className="pcard__btn" href={`#/products/${item.id === 'restors' ? 'restora' : item.id}`}>
-                            Explore {item.short || item.title}
-                            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-                        </a>
-                    </div>
-                </div>
+                    return (
+                        <article
+                            key={product.id}
+                            className={`suite-pillar${isActive ? ' is-active' : ''}${active === null ? ' is-idle' : ''}`}
+                            style={{ '--pi': accent }}
+                            onMouseEnter={() => setActive(index)}
+                            onFocus={() => setActive(index)}
+                            onBlur={(event) => {
+                                if (!event.currentTarget.parentElement?.contains(event.relatedTarget)) {
+                                    setActive(null);
+                                }
+                            }}
+                            tabIndex={0}
+                            aria-expanded={isActive}
+                            aria-label={short}
+                        >
+                            <img className="suite-pillar__img" src={image} alt="" />
+                            <div className="suite-pillar__shade" aria-hidden="true" />
+
+                            <p className="suite-pillar__rail" aria-hidden={isActive}>
+                                <span>{short}</span>
+                            </p>
+
+                            <div className="suite-pillar__panel">
+                                <p className="suite-pillar__industry">{industry}</p>
+                                <h3>{short}</h3>
+                                <p>{product.text}</p>
+                                <div className="suite-pillar__links">
+                                    <a
+                                        href={detail}
+                                        tabIndex={isActive ? 0 : -1}
+                                        onFocus={() => setActive(index)}
+                                    >
+                                        Overview
+                                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                                            <path
+                                                d="M3 8h10M9 4l4 4-4 4"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="1.7"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
+                                    </a>
+                                    {live && (
+                                        <a
+                                            className="suite-pillar__live"
+                                            href={live}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            tabIndex={isActive ? 0 : -1}
+                                            onFocus={() => setActive(index)}
+                                        >
+                                            Live site
+                                        </a>
+                                    )}
+                                </div>
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         </section>
     );
