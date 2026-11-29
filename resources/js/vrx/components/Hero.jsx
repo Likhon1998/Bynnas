@@ -32,6 +32,9 @@ export default function Hero() {
                         alt="Team collaborating on software around one shared workspace"
                         width="1600"
                         height="1000"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
                     />
                     <div className="hero-media__veil" aria-hidden="true" />
                 </div>

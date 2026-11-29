@@ -196,12 +196,12 @@ export default function DetailPage({ kind, item, siblings }) {
                             )}
                         </div>
                         <div className="detail-hero__shot detail-hero__shot--live">
-                            <img src={face} alt={`${item.title} live website`} />
+                            <img src={face} alt={`${item.title} live website`} loading="eager" fetchpriority="high" decoding="async" />
                         </div>
                     </div>
                 ) : (
                     <div className="detail-hero__shot">
-                        <img src={face} alt={`${item.title}`} />
+                        <img src={face} alt={`${item.title}`} loading="eager" fetchpriority="high" decoding="async" />
                     </div>
                 )}
 
@@ -366,7 +366,7 @@ export default function DetailPage({ kind, item, siblings }) {
                                         href={productHref(sib)}
                                         style={{ '--pi': itemAccent(sib) }}
                                     >
-                                        <img src={itemFace(sib)} alt="" />
+                                        <img src={itemFace(sib)} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                                         <div className="detail-related__shade" aria-hidden="true" />
                                         <div className="detail-related__copy">
                                             <strong>{itemLabel(sib)}</strong>

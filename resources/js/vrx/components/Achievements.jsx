@@ -15,7 +15,7 @@ const realClients = [
 
 function BrandTile({ brand }) {
     const className = `our-clients__tile${brand.light ? ' our-clients__tile--light' : ''}`;
-    const img = <img src={brand.image} alt={brand.name} loading="lazy" />;
+    const img = <img src={brand.image} alt={brand.name} loading="lazy" decoding="async" fetchpriority="low" />;
 
     if (brand.href) {
         return (

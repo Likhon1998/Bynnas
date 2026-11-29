@@ -18,26 +18,26 @@ export default function OfficeInvite() {
             <div className="office-invite__frame">
                 <div className="office-invite__mosaic" aria-hidden="true">
                     <div className="office-invite__cell office-invite__cell--photo">
-                        <img src={imgOffice} alt="" />
+                        <img src={imgOffice} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                     </div>
                     <div className="office-invite__cell office-invite__cell--pattern office-invite__cell--rings" />
                     <div className="office-invite__cell office-invite__cell--photo">
-                        <img src={imgCollab} alt="" />
+                        <img src={imgCollab} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                     </div>
                     <div className="office-invite__cell office-invite__cell--pattern office-invite__cell--grid" />
                     <div className="office-invite__cell office-invite__cell--photo office-invite__cell--wide">
-                        <img src={imgDesk} alt="" />
+                        <img src={imgDesk} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                     </div>
                     <div className="office-invite__cell office-invite__cell--pattern office-invite__cell--bars" />
                     <div className="office-invite__cell office-invite__cell--photo">
-                        <img src={imgStandup} alt="" />
+                        <img src={imgStandup} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                     </div>
                     <div className="office-invite__cell office-invite__cell--pattern office-invite__cell--dots" />
                     <div className="office-invite__cell office-invite__cell--photo">
-                        <img src={imgReview} alt="" />
+                        <img src={imgReview} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                     </div>
                     <div className="office-invite__cell office-invite__cell--photo">
-                        <img src={imgWorkshop} alt="" />
+                        <img src={imgWorkshop} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                     </div>
                     <div className="office-invite__cell office-invite__cell--pattern office-invite__cell--wave" />
                 </div>

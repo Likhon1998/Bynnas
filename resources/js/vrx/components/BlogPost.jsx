@@ -95,7 +95,7 @@ export default function BlogPost({ post }) {
                                 const thumb = item.image || imageFallback[item.id];
                                 return (
                                     <a key={item.id} href={`#/blog/${item.id}`} style={{ '--bc': item.accent }}>
-                                        {thumb ? <img className="blog-post__more-thumb" src={thumb} alt="" /> : null}
+                                        {thumb ? <img className="blog-post__more-thumb" src={thumb} alt="" loading="lazy" decoding="async" fetchpriority="low" /> : null}
                                         <span className="blog-post__more-copy">
                                             <span className="blog-post__more-cat">{item.category}</span>
                                             <strong>{item.title}</strong>

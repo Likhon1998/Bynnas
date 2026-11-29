@@ -265,6 +265,9 @@ export default function Navigation({ home }) {
                             alt=""
                             width="40"
                             height="40"
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
                         />
                         <span className="vrx-nav__wordmark">
                             <strong>Bynnas</strong>

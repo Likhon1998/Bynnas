@@ -31,7 +31,7 @@ export default function BlogCard({ post }) {
         >
             <div className="bcard__visual">
                 {image ? (
-                    <img src={image} alt={post.imageAlt || ''} loading="lazy" />
+                    <img src={image} alt={post.imageAlt || ''} loading="lazy" decoding="async" fetchpriority="low" />
                 ) : (
                     <div className="bcard__visual-fallback" aria-hidden="true" />
                 )}

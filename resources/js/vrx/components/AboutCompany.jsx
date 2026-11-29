@@ -98,7 +98,7 @@ export default function AboutCompany() {
                                 aria-label="Play introduction"
                                 onClick={() => setPlaying(true)}
                             >
-                                <img src={poster} alt="" />
+                                <img src={poster} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                                 <span className="about-story__play-btn" aria-hidden="true">
                                     <svg viewBox="0 0 80 80" width="72" height="72">
                                         <circle cx="40" cy="40" r="40" />
@@ -108,7 +108,7 @@ export default function AboutCompany() {
                             </button>
                         ) : (
                             <div className="about-story__player">
-                                <img src={poster} alt="" />
+                                <img src={poster} alt="" loading="lazy" decoding="async" fetchpriority="low" />
                                 <div className="about-story__player-copy">
                                     <p>We build operational platforms around how teams work — then train, deploy, and support them in production.</p>
                                     <button type="button" onClick={() => setPlaying(false)}>Close</button>
