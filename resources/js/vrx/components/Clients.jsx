@@ -1,5 +1,32 @@
 import { useSiteData } from '../site/SiteContext.jsx';
 
+const DEFAULT_QUOTES = [
+    {
+        text: 'They built our restaurant management system from scratch. Staff picked it up in two days — we have not looked back since.',
+        by: 'Operations Manager',
+        company: 'Hospitality Group',
+        initial: 'O',
+        color: '#f59e0b',
+        rating: 5,
+    },
+    {
+        text: 'Our pharmacy needed something very specific. Bynnas understood that and delivered exactly what we asked for, on schedule.',
+        by: 'Head of IT',
+        company: 'Pharmacy Chain',
+        initial: 'H',
+        color: '#10b981',
+        rating: 5,
+    },
+    {
+        text: 'Solid work, on time, and they actually pick up the phone when something breaks. That alone is worth more than any feature list.',
+        by: 'Fleet Operations Lead',
+        company: 'Transport Company',
+        initial: 'F',
+        color: '#6366f1',
+        rating: 5,
+    },
+];
+
 const Stars = ({ count = 5 }) => (
     <div className="tcard__stars">
         {[...Array(count)].map((_, i) => (
@@ -10,20 +37,26 @@ const Stars = ({ count = 5 }) => (
     </div>
 );
 
+function resolveQuotes(testimonials) {
+    const fromCms = Array.isArray(testimonials) ? testimonials.filter(Boolean) : [];
+    if (fromCms.length >= 3) return fromCms.slice(0, 3);
+
+    const merged = [...fromCms];
+    for (const quote of DEFAULT_QUOTES) {
+        if (merged.length >= 3) break;
+        const exists = merged.some(
+            (item) => item.text === quote.text || (`${item.company}-${item.by}` === `${quote.company}-${quote.by}`),
+        );
+        if (!exists) merged.push(quote);
+    }
+    return merged;
+}
+
 export default function Clients() {
     const site = useSiteData();
     const clients = site.clients || {};
-    const quotes = site.testimonials?.length
-        ? site.testimonials
-        : [
-            {
-                text: 'They built our restaurant management system from scratch. Staff picked it up in two days — we have not looked back since.',
-                by: 'Operations Manager',
-                company: 'Hospitality Group',
-                initial: 'O',
-                color: '#f59e0b',
-            },
-        ];
+    const quotes = resolveQuotes(site.testimonials);
+
     return (
         <section id="stories" className="clients">
             <div className="section-wrap">
