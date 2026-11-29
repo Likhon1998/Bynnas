@@ -52,6 +52,43 @@ const offerings = [
     },
 ];
 
+function renderValueTitle(rawTitle) {
+    const fallback = (
+        <>
+            Software that fits the way
+            <br />
+            your team already works.
+        </>
+    );
+
+    if (!rawTitle) return fallback;
+
+    const title = String(rawTitle).trim();
+    if (!title) return fallback;
+
+    // Respect explicit line breaks from CMS.
+    if (/<br\s*\/?>/i.test(title)) {
+        const parts = title.split(/<br\s*\/?>/gi).map((part) => part.replace(/\s+/g, ' ').trim()).filter(Boolean);
+        return (
+            <>
+                {parts.map((part, index) => (
+                    <span key={`${part}-${index}`}>
+                        {index > 0 && <br />}
+                        {part}
+                    </span>
+                ))}
+            </>
+        );
+    }
+
+    // Smart split for the known default copy.
+    if (/software that fits the way your team already works\.?/i.test(title)) {
+        return fallback;
+    }
+
+    return title;
+}
+
 export default function ExperienceSection() {
     const site = useSiteData();
     const section = site.servicesSection || {};
@@ -69,7 +106,7 @@ export default function ExperienceSection() {
                     <header className="value__head">
                         <p className="value__kicker">{section.kicker || 'What we do'}</p>
                         <h2 className="value__title">
-                            {section.title || 'Software that fits the way your team already works.'}
+                            {renderValueTitle(section.title)}
                         </h2>
                         <p className="value__lead">
                             {section.subtitle
