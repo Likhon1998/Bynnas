@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useSiteData } from '../site/SiteContext.jsx';
 
 const DEFAULT_QUOTES = [
@@ -52,6 +53,41 @@ function resolveQuotes(testimonials) {
     return merged;
 }
 
+function renderClientsTitle(title) {
+    if (!title) {
+        return (
+            <>
+                Trusted by teams who
+                <br />
+                depend on their systems
+            </>
+        );
+    }
+
+    const parts = String(title)
+        .split(/<br\s*\/?>/gi)
+        .map((part) => part.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+
+    if (parts.length > 1) {
+        return (
+            <>
+                {parts.map((part, index) => (
+                    <Fragment key={`${part}-${index}`}>
+                        {index > 0 && <br />}
+                        {part}
+                    </Fragment>
+                ))}
+            </>
+        );
+    }
+
+    return String(title)
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 export default function Clients() {
     const site = useSiteData();
     const clients = site.clients || {};
@@ -62,7 +98,7 @@ export default function Clients() {
             <div className="section-wrap">
                 <div className="clients__head">
                     <span className="section-kicker">{clients.kicker || 'Client stories'}</span>
-                    <h2 className="clients__title">{clients.title || <>Trusted by teams who<br />depend on their systems</>}</h2>
+                    <h2 className="clients__title">{renderClientsTitle(clients.title)}</h2>
                     <p className="clients__sub">
                         {clients.subtitle || 'Perspectives from live deployments across healthcare, commerce, audit, and hospitality.'}
                     </p>
