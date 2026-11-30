@@ -61,11 +61,11 @@
         @endif
     </head>
     <body>
-        <div id="root">
-            <p class="boot">
-                <img src="{{ asset('images/bynnas-logo.png') }}?v=13" alt="Bynnas" width="64" height="64" style="width:64px;height:64px;margin:0 auto 14px" fetchpriority="high" decoding="async">
-            </p>
+        {{-- Boot stays outside #root so React never has to removeChild server HTML --}}
+        <div id="boot" class="boot" aria-live="polite">
+            <img src="{{ asset('images/bynnas-logo.png') }}?v=13" alt="Bynnas" width="64" height="64" style="width:64px;height:64px;margin:0 auto 14px" fetchpriority="high" decoding="async">
         </div>
+        <div id="root"></div>
         <script>
             window.__BYNNAS_SITE__ = @json($site);
         </script>

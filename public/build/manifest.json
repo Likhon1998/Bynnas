@@ -150,26 +150,8 @@
     "file": "assets/veenso-BcYHIQX6.jpg",
     "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/veenso.jpg"
   },
-  "D:/Projects/Bynnas/resources/js/vrx/components/Achievements.jsx": {
-    "file": "assets/Achievements-JAElaEwJ.js",
-    "name": "Achievements",
-    "src": "D:/Projects/Bynnas/resources/js/vrx/components/Achievements.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_react-vendor-BTWVIjLd.js",
-      "D:/Projects/Bynnas/resources/js/vrx/main.jsx",
-      "_gsap-a3sj5zmn.js"
-    ],
-    "assets": [
-      "assets/at-tech-DimzvO4q.png",
-      "assets/mg-DO5kPgq7.png",
-      "assets/anchor-CCT3wz0X.png",
-      "assets/bloom-BdvSt4hp.png",
-      "assets/veenso-4aEHiS47.png"
-    ]
-  },
   "D:/Projects/Bynnas/resources/js/vrx/components/BlogIndex.jsx": {
-    "file": "assets/BlogIndex-D54o6-Xw.js",
+    "file": "assets/BlogIndex-yCJ6FaT1.js",
     "name": "BlogIndex",
     "src": "D:/Projects/Bynnas/resources/js/vrx/components/BlogIndex.jsx",
     "isDynamicEntry": true,
@@ -180,7 +162,7 @@
     ]
   },
   "D:/Projects/Bynnas/resources/js/vrx/components/BlogPost.jsx": {
-    "file": "assets/BlogPost-Dtc9oSS2.js",
+    "file": "assets/BlogPost-DGLj_95G.js",
     "name": "BlogPost",
     "src": "D:/Projects/Bynnas/resources/js/vrx/components/BlogPost.jsx",
     "isDynamicEntry": true,
@@ -191,7 +173,7 @@
     ]
   },
   "D:/Projects/Bynnas/resources/js/vrx/components/DetailPage.jsx": {
-    "file": "assets/DetailPage-BUsCncMe.js",
+    "file": "assets/DetailPage-HKB1G8aP.js",
     "name": "DetailPage",
     "src": "D:/Projects/Bynnas/resources/js/vrx/components/DetailPage.jsx",
     "isDynamicEntry": true,
@@ -209,19 +191,8 @@
       "assets/veenso-DSUhVtGH.png"
     ]
   },
-  "D:/Projects/Bynnas/resources/js/vrx/components/OfficeInvite.jsx": {
-    "file": "assets/OfficeInvite-B6K27NMZ.js",
-    "name": "OfficeInvite",
-    "src": "D:/Projects/Bynnas/resources/js/vrx/components/OfficeInvite.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_react-vendor-BTWVIjLd.js",
-      "D:/Projects/Bynnas/resources/js/vrx/main.jsx",
-      "_gsap-a3sj5zmn.js"
-    ]
-  },
   "D:/Projects/Bynnas/resources/js/vrx/main.jsx": {
-    "file": "assets/main-DTLvNRNn.js",
+    "file": "assets/main-VQnse3lW.js",
     "name": "main",
     "src": "D:/Projects/Bynnas/resources/js/vrx/main.jsx",
     "isEntry": true,
@@ -230,8 +201,6 @@
       "_gsap-a3sj5zmn.js"
     ],
     "dynamicImports": [
-      "D:/Projects/Bynnas/resources/js/vrx/components/Achievements.jsx",
-      "D:/Projects/Bynnas/resources/js/vrx/components/OfficeInvite.jsx",
       "D:/Projects/Bynnas/resources/js/vrx/components/BlogIndex.jsx",
       "D:/Projects/Bynnas/resources/js/vrx/components/BlogPost.jsx",
       "D:/Projects/Bynnas/resources/js/vrx/components/DetailPage.jsx"
@@ -262,7 +231,12 @@
       "assets/trade-CQ2_kBQZ.jpg",
       "assets/audit-qQipjLep.jpg",
       "assets/restora-CaxUHhp6.jpg",
-      "assets/veenso-BcYHIQX6.jpg"
+      "assets/veenso-BcYHIQX6.jpg",
+      "assets/at-tech-DimzvO4q.png",
+      "assets/mg-DO5kPgq7.png",
+      "assets/anchor-CCT3wz0X.png",
+      "assets/bloom-BdvSt4hp.png",
+      "assets/veenso-4aEHiS47.png"
     ]
   },
   "_gsap-a3sj5zmn.js": {

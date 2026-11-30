@@ -7,7 +7,9 @@ import Process from './components/Process.jsx';
 import AboutCompany from './components/AboutCompany.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import ProductShowcase from './components/ProductShowcase.jsx';
+import Achievements from './components/Achievements.jsx';
 import Clients from './components/Clients.jsx';
+import OfficeInvite from './components/OfficeInvite.jsx';
 import Footer from './components/Footer.jsx';
 import Atmosphere from './components/Atmosphere.jsx';
 import { parseHash } from './components/FeatureIcon.jsx';
@@ -15,9 +17,7 @@ import { useSiteData } from './site/SiteContext.jsx';
 import { initScrollAnimations } from './animations/scrollAnimations.js';
 import { initParallax } from './animations/parallax.js';
 
-// Heavy image sections load after first paint so hero/about get bandwidth first.
-const Achievements = lazy(() => import('./components/Achievements.jsx'));
-const OfficeInvite = lazy(() => import('./components/OfficeInvite.jsx'));
+// Route-only pages stay lazy so home paint stays lean.
 const BlogIndex = lazy(() => import('./components/BlogIndex.jsx'));
 const BlogPost = lazy(() => import('./components/BlogPost.jsx'));
 const DetailPage = lazy(() => import('./components/DetailPage.jsx'));
@@ -100,8 +100,8 @@ export default function App() {
             cancelled = true;
             window.clearTimeout(timer);
             window.removeEventListener('load', refresh);
+            // Revert only this context — avoid fighting React's own unmount.
             ctx.revert();
-            ScrollTrigger.getAll().forEach((t) => t.kill());
         };
     }, [route]);
 
@@ -123,13 +123,9 @@ export default function App() {
                         <ExperienceSection />
                         <ProductShowcase />
                         <Process />
-                        <Suspense fallback={null}>
-                            <Achievements />
-                        </Suspense>
+                        <Achievements />
                         <Clients />
-                        <Suspense fallback={null}>
-                            <OfficeInvite />
-                        </Suspense>
+                        <OfficeInvite />
                     </>
                 )}
                 <Suspense fallback={null}>

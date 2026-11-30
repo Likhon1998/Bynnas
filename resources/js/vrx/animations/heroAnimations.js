@@ -10,7 +10,9 @@ export function playHeroIntro(root) {
     const targets = [title, subline, media, veil].filter(Boolean);
 
     const reset = () => {
-        gsap.set(targets, { clearProps: 'all' });
+        targets.forEach((el) => {
+            if (el?.isConnected) gsap.set(el, { clearProps: 'all' });
+        });
     };
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

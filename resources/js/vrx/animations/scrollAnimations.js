@@ -85,7 +85,7 @@ export function initScrollAnimations() {
     });
 
     reveal('.value-card', {
-        scrollTrigger: { trigger: '.value__grid', start: 'top 88%' },
+        scrollTrigger: { trigger: '.value__flow, .value__grid', start: 'top 88%' },
         y: 20,
         stagger: 0.07,
     });

@@ -31,11 +31,20 @@ class ErrorBoundary extends React.Component {
 }
 
 const rootEl = document.getElementById('root');
+const bootEl = document.getElementById('boot');
 
-createRoot(rootEl).render(
-    <ErrorBoundary>
-        <SiteProvider>
-            <App />
-        </SiteProvider>
-    </ErrorBoundary>,
-);
+if (rootEl) {
+    // Ensure React owns an empty container (avoids removeChild clashes with boot HTML).
+    rootEl.replaceChildren();
+    createRoot(rootEl).render(
+        <ErrorBoundary>
+            <SiteProvider>
+                <App />
+            </SiteProvider>
+        </ErrorBoundary>,
+    );
+    // Drop the static boot splash after React paints.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => bootEl?.remove());
+    });
+}

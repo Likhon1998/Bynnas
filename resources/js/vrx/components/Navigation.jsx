@@ -205,7 +205,11 @@ export default function Navigation({ home }) {
         const beam = root.querySelector('.vrx-nav__beam');
         const parts = root.querySelectorAll('.vrx-nav__brand, .vrx-nav__list > li, .vrx-nav__cta');
         const targets = [...parts, beam].filter(Boolean);
-        const reset = () => gsap.set(targets, { clearProps: 'all' });
+        const reset = () => {
+            targets.forEach((el) => {
+                if (el?.isConnected) gsap.set(el, { clearProps: 'all' });
+            });
+        };
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduced) {
