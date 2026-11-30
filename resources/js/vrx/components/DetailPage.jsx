@@ -129,8 +129,18 @@ export default function DetailPage({ kind, item, siblings }) {
 
     useEffect(() => {
         window.scrollTo(0, 0);
+        const root = ref.current;
+        if (!root) return undefined;
+
+        const switcher = root.querySelector('.detail-switch');
+        const activeChip = root.querySelector('.detail-switch__chip.is-active');
+        if (switcher && activeChip) {
+            const left = activeChip.offsetLeft - (switcher.clientWidth - activeChip.offsetWidth) / 2;
+            switcher.scrollLeft = Math.max(0, left);
+        }
+
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced || !ref.current) return undefined;
+        if (reduced) return undefined;
         const ctx = gsap.context(() => {
             gsap.from('.detail-page .detail-reveal', {
                 y: 22,

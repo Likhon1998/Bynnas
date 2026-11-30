@@ -151,7 +151,7 @@
     "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/veenso.jpg"
   },
   "D:/Projects/Bynnas/resources/js/vrx/components/BlogIndex.jsx": {
-    "file": "assets/BlogIndex-D8w7Lbqg.js",
+    "file": "assets/BlogIndex-Bw1Ndccp.js",
     "name": "BlogIndex",
     "src": "D:/Projects/Bynnas/resources/js/vrx/components/BlogIndex.jsx",
     "isDynamicEntry": true,
@@ -162,7 +162,7 @@
     ]
   },
   "D:/Projects/Bynnas/resources/js/vrx/components/BlogPost.jsx": {
-    "file": "assets/BlogPost-lHZK-vnG.js",
+    "file": "assets/BlogPost-BpSvKerZ.js",
     "name": "BlogPost",
     "src": "D:/Projects/Bynnas/resources/js/vrx/components/BlogPost.jsx",
     "isDynamicEntry": true,
@@ -173,7 +173,7 @@
     ]
   },
   "D:/Projects/Bynnas/resources/js/vrx/components/DetailPage.jsx": {
-    "file": "assets/DetailPage-Br88m8hg.js",
+    "file": "assets/DetailPage-CpfhVv_8.js",
     "name": "DetailPage",
     "src": "D:/Projects/Bynnas/resources/js/vrx/components/DetailPage.jsx",
     "isDynamicEntry": true,
@@ -192,7 +192,7 @@
     ]
   },
   "D:/Projects/Bynnas/resources/js/vrx/main.jsx": {
-    "file": "assets/main-DrLWRU_u.js",
+    "file": "assets/main-SPBDW6pW.js",
     "name": "main",
     "src": "D:/Projects/Bynnas/resources/js/vrx/main.jsx",
     "isEntry": true,
@@ -206,7 +206,7 @@
       "D:/Projects/Bynnas/resources/js/vrx/components/DetailPage.jsx"
     ],
     "css": [
-      "assets/main-C_z-0kBk.css"
+      "assets/main-JkALL_i8.css"
     ],
     "assets": [
       "assets/custom-software-WX5n47_8.jpg",
