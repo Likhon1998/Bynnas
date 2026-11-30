@@ -24,7 +24,28 @@ class ErrorBoundary extends React.Component {
 
     render() {
         if (this.state.error) {
-            return <p className="boot">{String(this.state.error.message || this.state.error)}</p>;
+            return (
+                <div className="boot" style={{ maxWidth: 420, margin: '12vh auto', padding: 24 }}>
+                    <p style={{ margin: '0 0 12px', letterSpacing: '0.04em' }}>Something went wrong loading this page.</p>
+                    <button
+                        type="button"
+                        onClick={() => window.location.assign('#/')}
+                        style={{
+                            appearance: 'none',
+                            border: 0,
+                            borderRadius: 999,
+                            padding: '12px 18px',
+                            font: 'inherit',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            color: '#fff',
+                            background: 'linear-gradient(135deg, #2e31ff, #7c3aed)',
+                        }}
+                    >
+                        Return home
+                    </button>
+                </div>
+            );
         }
         return this.props.children;
     }

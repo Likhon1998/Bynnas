@@ -32,18 +32,32 @@ const DEFAULT_COLUMNS = [
     [
         'Company',
         [
+            { href: '#about', label: 'Who We Are' },
             { href: '#process', label: 'Process' },
             { href: '#clients', label: 'Clients' },
             { href: '#/blog', label: 'Blog' },
+            { href: '#contact', label: 'Contact' },
         ],
     ],
 ];
 
-const DEFAULT_SOCIAL = [
-    { href: 'https://linkedin.com', label: 'LinkedIn' },
-    { href: 'https://facebook.com', label: 'Facebook' },
-    { href: 'https://x.com', label: 'Twitter' },
-];
+const DEFAULT_SOCIAL = [];
+
+function isUsableSocial(href) {
+    if (!href) return false;
+    try {
+        const url = new URL(href);
+        const host = url.hostname.replace(/^www\./, '');
+        const path = url.pathname.replace(/\/+$/, '');
+        // Hide bare network homepages — they look unfinished.
+        if (['linkedin.com', 'facebook.com', 'x.com', 'twitter.com', 'instagram.com'].includes(host) && !path) {
+            return false;
+        }
+        return true;
+    } catch {
+        return false;
+    }
+}
 
 function columnHeading(raw) {
     return COLUMN_LABELS[raw] || raw;
@@ -80,7 +94,9 @@ export default function Footer() {
     const site = useSiteData();
     const brand = site.brand || {};
     const contact = site.contact || {};
-    const social = site.socialLinks?.length ? site.socialLinks : DEFAULT_SOCIAL;
+    const social = (site.socialLinks?.length ? site.socialLinks : DEFAULT_SOCIAL).filter((item) =>
+        isUsableSocial(item.href),
+    );
     const columns = normalizeColumns(site.footerLinks);
 
     const contactItems = [
@@ -110,7 +126,7 @@ export default function Footer() {
                     <p className="footer__word">
                         <img
                             className="footer__logo"
-                            src="/images/bynnas-logo.png?v=13"
+                            src="/images/bynnas-mark.png?v=3"
                             alt=""
                             width="48"
                             height="48"
@@ -150,13 +166,17 @@ export default function Footer() {
                     <p className="footer__copy">
                         © {new Date().getFullYear()} {contact.copyright || 'BYNNAS IT SOLUTIONS'}
                     </p>
-                    <ul className="footer__social">
-                        {social.map((item) => (
-                            <li key={item.href}>
-                                <a href={item.href} aria-label={item.label}>{item.label}</a>
-                            </li>
-                        ))}
-                    </ul>
+                    {social.length > 0 ? (
+                        <ul className="footer__social">
+                            {social.map((item) => (
+                                <li key={item.href}>
+                                    <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label}>
+                                        {item.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : null}
                 </div>
             </div>
         </footer>

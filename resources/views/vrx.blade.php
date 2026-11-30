@@ -43,11 +43,11 @@
         </script>
         {{-- Start hero + logo before JS parses so LCP is not blocked by the React bundle --}}
         <link rel="preload" as="image" href="{{ asset('images/hero.jpg') }}?v=1" fetchpriority="high">
-        <link rel="preload" as="image" href="{{ asset('images/bynnas-logo.png') }}?v=13" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ asset('images/bynnas-mark.png') }}?v=3" fetchpriority="high">
         <style>
             html, body, #root { margin: 0; min-height: 100%; background: #ffffff; color: #0f172a; font-family: 'Manrope', system-ui, sans-serif; }
             .boot { padding: 48px 24px; text-align: center; letter-spacing: .08em; font-weight: 700; font-family: 'Outfit', system-ui, sans-serif; }
-            .boot img { display: block; width: 180px; height: auto; margin: 0 auto 14px; }
+            .boot img { display: block; width: 64px; height: 64px; margin: 0 auto 14px; object-fit: contain; }
         </style>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@
     <body>
         {{-- Boot stays outside #root so React never has to removeChild server HTML --}}
         <div id="boot" class="boot" aria-live="polite">
-            <img src="{{ asset('images/bynnas-logo.png') }}?v=13" alt="Bynnas" width="64" height="64" style="width:64px;height:64px;margin:0 auto 14px" fetchpriority="high" decoding="async">
+            <img src="{{ asset('images/bynnas-mark.png') }}?v=3" alt="Bynnas" width="64" height="64" fetchpriority="high" decoding="async">
         </div>
         <div id="root"></div>
         <script>

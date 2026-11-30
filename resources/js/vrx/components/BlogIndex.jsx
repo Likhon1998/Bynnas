@@ -84,6 +84,10 @@ export default function BlogIndex() {
                     ))}
                 </div>
 
+                {visible.length === 0 && (
+                    <p className="blog-index__empty">No articles in this category yet. Try another filter.</p>
+                )}
+
                 {totalPages > 1 && (
                     <div className="blog-index__pager">
                         <button type="button" className="blog-index__page-btn" disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>

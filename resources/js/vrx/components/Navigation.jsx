@@ -265,7 +265,7 @@ export default function Navigation({ home }) {
                     >
                         <img
                             className="vrx-nav__mark"
-                            src="/images/bynnas-logo.png?v=13"
+                            src="/images/bynnas-mark.png?v=3"
                             alt=""
                             width="40"
                             height="40"

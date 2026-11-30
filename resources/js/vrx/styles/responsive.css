@@ -452,17 +452,9 @@
 
     /* ── Process ── */
     .process-timeline {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px 16px;
-    }
-
-    .process-step:nth-child(3)::after,
-    .process-step:nth-child(6)::after {
-        display: none;
-    }
-
-    .process-step__body {
-        padding: 0 4px;
+        width: calc(100% - 48px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
     }
 
     /* ── Mission ── */
@@ -1084,6 +1076,7 @@
     }
 
     .process-timeline {
+        width: calc(100% - 40px);
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         align-items: stretch;
@@ -1091,36 +1084,20 @@
     }
 
     .process-step {
-        display: flex;
         flex-direction: column;
         align-items: stretch;
-        text-align: left;
-        padding-bottom: 0;
-        margin-top: 0 !important;
+        gap: 0;
+        padding: 14px 14px 16px;
     }
 
     .process-step__marker {
         display: none;
     }
 
-    .process-step:not(:last-child)::after {
-        display: none;
-    }
-
     .process-step__body {
         width: 100%;
         flex: 1;
-        padding: 14px 14px 16px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(15, 23, 42, 0.05);
         min-height: 0;
-        animation: none;
-    }
-
-    .process-step__body::before {
-        content: none;
     }
 
     .process-step__n {
@@ -1958,11 +1935,13 @@
     }
 
     .process-timeline {
+        width: calc(100% - 32px);
         gap: 10px;
     }
 
-    .process-step__body {
+    .process-step {
         padding: 12px 12px 14px;
+        border-radius: 14px;
     }
 
     .process-step h3 {
@@ -1970,9 +1949,8 @@
     }
 
     .process-step p {
-        font-size: 12px;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
+        font-size: 12.5px;
+        line-height: 1.55;
     }
 
     .value-card {
