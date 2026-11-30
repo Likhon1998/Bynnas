@@ -14,12 +14,12 @@
                     || str_ends_with((string) ($item['src'] ?? ''), 'resources/js/vrx/main.jsx'));
         @endphp
         <title>{{ $pageTitle }}</title>
-        {{-- Transparent PNG first so the tab doesn't show a black square --}}
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        {{-- Real mark only (transparent). PNG preferred for crisp tab rendering. --}}
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+        <link rel="shortcut icon" href="/favicon.ico?v=2">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
         <link rel="manifest" href="/site.webmanifest">
         <meta name="theme-color" content="#020617">
         <meta property="og:site_name" content="Bynnas">
