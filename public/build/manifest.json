@@ -1,162 +1,162 @@
 {
-  "resources/css/app.css": {
+  "D:/Projects/Bynnas/resources/css/app.css": {
     "file": "assets/app-D6NSBqgO.css",
-    "src": "resources/css/app.css",
+    "src": "D:/Projects/Bynnas/resources/css/app.css",
     "isEntry": true,
     "name": "app",
     "names": [
       "app.css"
     ]
   },
-  "resources/js/app.js": {
+  "D:/Projects/Bynnas/resources/js/app.js": {
     "file": "assets/app-DUr89oQr.js",
     "name": "app",
-    "src": "resources/js/app.js",
+    "src": "D:/Projects/Bynnas/resources/js/app.js",
     "isEntry": true
   },
-  "resources/js/vrx/assets/images/about/code-review.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/code-review.jpg": {
     "file": "assets/code-review-xRszmBo3.jpg",
-    "src": "resources/js/vrx/assets/images/about/code-review.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/code-review.jpg"
   },
-  "resources/js/vrx/assets/images/about/dev-pair.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/dev-pair.jpg": {
     "file": "assets/dev-pair-Dk9ykHEY.jpg",
-    "src": "resources/js/vrx/assets/images/about/dev-pair.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/dev-pair.jpg"
   },
-  "resources/js/vrx/assets/images/about/focus-dev.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/focus-dev.jpg": {
     "file": "assets/focus-dev-DjwkLipM.jpg",
-    "src": "resources/js/vrx/assets/images/about/focus-dev.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/focus-dev.jpg"
   },
-  "resources/js/vrx/assets/images/about/handshake.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/handshake.jpg": {
     "file": "assets/handshake-D1dGWPiA.jpg",
-    "src": "resources/js/vrx/assets/images/about/handshake.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/handshake.jpg"
   },
-  "resources/js/vrx/assets/images/about/laptop-work.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/laptop-work.jpg": {
     "file": "assets/laptop-work--y9WbX4s.jpg",
-    "src": "resources/js/vrx/assets/images/about/laptop-work.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/laptop-work.jpg"
   },
-  "resources/js/vrx/assets/images/about/meeting-board.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/meeting-board.jpg": {
     "file": "assets/meeting-board-CvSXB-vD.jpg",
-    "src": "resources/js/vrx/assets/images/about/meeting-board.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/meeting-board.jpg"
   },
-  "resources/js/vrx/assets/images/about/office-desk.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/office-desk.jpg": {
     "file": "assets/office-desk-DYjn1G9X.jpg",
-    "src": "resources/js/vrx/assets/images/about/office-desk.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/office-desk.jpg"
   },
-  "resources/js/vrx/assets/images/about/open-office.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/open-office.jpg": {
     "file": "assets/open-office-C5CQH3FH.jpg",
-    "src": "resources/js/vrx/assets/images/about/open-office.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/open-office.jpg"
   },
-  "resources/js/vrx/assets/images/about/standup.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/standup.jpg": {
     "file": "assets/standup-B5Xq6iUf.jpg",
-    "src": "resources/js/vrx/assets/images/about/standup.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/standup.jpg"
   },
-  "resources/js/vrx/assets/images/about/team-collab.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/team-collab.jpg": {
     "file": "assets/team-collab-A9F8B0ab.jpg",
-    "src": "resources/js/vrx/assets/images/about/team-collab.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/team-collab.jpg"
   },
-  "resources/js/vrx/assets/images/about/team-smile.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/team-smile.jpg": {
     "file": "assets/team-smile-DPtfg8_b.jpg",
-    "src": "resources/js/vrx/assets/images/about/team-smile.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/team-smile.jpg"
   },
-  "resources/js/vrx/assets/images/about/workshop.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/workshop.jpg": {
     "file": "assets/workshop--Bd_WZfR.jpg",
-    "src": "resources/js/vrx/assets/images/about/workshop.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/about/workshop.jpg"
   },
-  "resources/js/vrx/assets/images/blog/app-security.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/app-security.jpg": {
     "file": "assets/app-security-DmSUPx2q.jpg",
-    "src": "resources/js/vrx/assets/images/blog/app-security.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/app-security.jpg"
   },
-  "resources/js/vrx/assets/images/blog/cloud-deployment.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/cloud-deployment.jpg": {
     "file": "assets/cloud-deployment-7Lpo0ju7.jpg",
-    "src": "resources/js/vrx/assets/images/blog/cloud-deployment.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/cloud-deployment.jpg"
   },
-  "resources/js/vrx/assets/images/blog/custom-software.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/custom-software.jpg": {
     "file": "assets/custom-software-B-EuMC3J.jpg",
-    "src": "resources/js/vrx/assets/images/blog/custom-software.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/custom-software.jpg"
   },
-  "resources/js/vrx/assets/images/blog/software-adoption.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/software-adoption.jpg": {
     "file": "assets/software-adoption-Cys-OjtA.jpg",
-    "src": "resources/js/vrx/assets/images/blog/software-adoption.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/software-adoption.jpg"
   },
-  "resources/js/vrx/assets/images/blog/system-integration.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/system-integration.jpg": {
     "file": "assets/system-integration-BEFSyuAx.jpg",
-    "src": "resources/js/vrx/assets/images/blog/system-integration.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/blog/system-integration.jpg"
   },
-  "resources/js/vrx/assets/images/clients/anchor.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/anchor.png": {
     "file": "assets/anchor-BCHl5VBk.png",
-    "src": "resources/js/vrx/assets/images/clients/anchor.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/anchor.png"
   },
-  "resources/js/vrx/assets/images/clients/at-tech.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/at-tech.png": {
     "file": "assets/at-tech-CbFmHZqk.png",
-    "src": "resources/js/vrx/assets/images/clients/at-tech.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/at-tech.png"
   },
-  "resources/js/vrx/assets/images/clients/bloom.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/bloom.png": {
     "file": "assets/bloom-b8tbMPgM.png",
-    "src": "resources/js/vrx/assets/images/clients/bloom.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/bloom.png"
   },
-  "resources/js/vrx/assets/images/clients/mg.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/mg.png": {
     "file": "assets/mg-Do0C-90F.png",
-    "src": "resources/js/vrx/assets/images/clients/mg.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/mg.png"
   },
-  "resources/js/vrx/assets/images/clients/veenso.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/veenso.png": {
     "file": "assets/veenso-DTk60PT4.png",
-    "src": "resources/js/vrx/assets/images/clients/veenso.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/clients/veenso.png"
   },
-  "resources/js/vrx/assets/images/products/audit.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/audit.png": {
     "file": "assets/audit-B9p-NKV1.png",
-    "src": "resources/js/vrx/assets/images/products/audit.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/audit.png"
   },
-  "resources/js/vrx/assets/images/products/hospital.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/hospital.png": {
     "file": "assets/hospital-UpEWj1A5.png",
-    "src": "resources/js/vrx/assets/images/products/hospital.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/hospital.png"
   },
-  "resources/js/vrx/assets/images/products/online.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/online.png": {
     "file": "assets/online-zbiF22tl.png",
-    "src": "resources/js/vrx/assets/images/products/online.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/online.png"
   },
-  "resources/js/vrx/assets/images/products/restora.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/restora.png": {
     "file": "assets/restora-DFyf9Dsd.png",
-    "src": "resources/js/vrx/assets/images/products/restora.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/restora.png"
   },
-  "resources/js/vrx/assets/images/products/trade.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/trade.png": {
     "file": "assets/trade-DhsFc3p4.png",
-    "src": "resources/js/vrx/assets/images/products/trade.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/trade.png"
   },
-  "resources/js/vrx/assets/images/products/veenso.png": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/veenso.png": {
     "file": "assets/veenso-B6yYveQS.png",
-    "src": "resources/js/vrx/assets/images/products/veenso.png"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/products/veenso.png"
   },
-  "resources/js/vrx/assets/images/suite/audit.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/audit.jpg": {
     "file": "assets/audit-BG7wqC0K.jpg",
-    "src": "resources/js/vrx/assets/images/suite/audit.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/audit.jpg"
   },
-  "resources/js/vrx/assets/images/suite/hospital.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/hospital.jpg": {
     "file": "assets/hospital-CHCrlKr-.jpg",
-    "src": "resources/js/vrx/assets/images/suite/hospital.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/hospital.jpg"
   },
-  "resources/js/vrx/assets/images/suite/online.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/online.jpg": {
     "file": "assets/online-Bhjtp0m-.jpg",
-    "src": "resources/js/vrx/assets/images/suite/online.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/online.jpg"
   },
-  "resources/js/vrx/assets/images/suite/restora.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/restora.jpg": {
     "file": "assets/restora-_iGmoR2A.jpg",
-    "src": "resources/js/vrx/assets/images/suite/restora.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/restora.jpg"
   },
-  "resources/js/vrx/assets/images/suite/trade.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/trade.jpg": {
     "file": "assets/trade-qNLBAoRI.jpg",
-    "src": "resources/js/vrx/assets/images/suite/trade.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/trade.jpg"
   },
-  "resources/js/vrx/assets/images/suite/veenso.jpg": {
+  "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/veenso.jpg": {
     "file": "assets/veenso-BvX-4ma9.jpg",
-    "src": "resources/js/vrx/assets/images/suite/veenso.jpg"
+    "src": "D:/Projects/Bynnas/resources/js/vrx/assets/images/suite/veenso.jpg"
   },
-  "resources/js/vrx/main.jsx": {
-    "file": "assets/main-D4PNmVLn.js",
+  "D:/Projects/Bynnas/resources/js/vrx/main.jsx": {
+    "file": "assets/main-CkmOvsuJ.js",
     "name": "main",
-    "src": "resources/js/vrx/main.jsx",
+    "src": "D:/Projects/Bynnas/resources/js/vrx/main.jsx",
     "isEntry": true,
     "css": [
-      "assets/main-CkIpm1Fk.css"
+      "assets/main-CAN5pfwY.css"
     ],
     "assets": [
       "assets/custom-software-B-EuMC3J.jpg",
