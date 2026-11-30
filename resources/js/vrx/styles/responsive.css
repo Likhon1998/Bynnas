@@ -972,27 +972,79 @@
         line-height: 1.55;
     }
 
+    /* Keep Research / Design / Build / Support as a 2×2 grid */
     .value__flow,
     .value__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0;
+        row-gap: 0;
     }
 
     .value-card,
     .value-card:nth-child(2n),
     .value-card:nth-child(2n - 1),
     .value-card:nth-child(n + 3) {
+        border-bottom: 0;
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .value-card {
+        border-right: 1px solid var(--value-line, rgba(148, 163, 184, 0.22));
+        padding-left: 0;
+        padding-right: 12px;
+    }
+
+    .value-card:nth-child(2n) {
         border-right: 0;
-        border-top: 0;
-        border-bottom: 1px solid var(--value-line, rgba(148, 163, 184, 0.22));
-        padding: 22px 0;
+        padding-right: 0;
+        padding-left: 12px;
+    }
+
+    .value-card:nth-child(2n - 1) {
+        padding-left: 0;
+        padding-right: 12px;
+    }
+
+    .value-card:nth-child(n + 3) {
+        border-top: 1px solid var(--value-line, rgba(148, 163, 184, 0.22));
+        padding-top: 20px;
     }
 
     .value-card:last-child {
         border-bottom: 0;
     }
 
+    .value-card__top {
+        margin-bottom: 12px;
+    }
+
+    .value-card__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .value-card__icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .value-card__tag {
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
     .value-card__title {
         min-height: 0;
+        margin-bottom: 8px;
+        font-size: 15px;
+        line-height: 1.25;
+    }
+
+    .value-card__text {
+        font-size: 12.5px;
+        line-height: 1.55;
     }
 
     .value-card__connector {
@@ -1002,9 +1054,17 @@
     .value-card::after,
     .value-card:nth-child(2n)::after,
     .value-card:nth-child(2n - 1)::after {
+        width: auto;
+    }
+
+    .value-card:nth-child(2n)::after {
+        left: 12px;
+        right: 0;
+    }
+
+    .value-card:nth-child(2n - 1)::after {
         left: 0;
-        right: auto;
-        width: 72px;
+        right: 12px;
     }
 
     /* ── Process — readable 2-col cards ── */
@@ -1913,6 +1973,41 @@
         font-size: 12px;
         -webkit-line-clamp: 3;
         line-clamp: 3;
+    }
+
+    .value-card {
+        padding-top: 14px;
+        padding-bottom: 14px;
+        padding-right: 10px;
+    }
+
+    .value-card:nth-child(2n) {
+        padding-left: 10px;
+    }
+
+    .value-card:nth-child(2n - 1) {
+        padding-right: 10px;
+    }
+
+    .value-card:nth-child(n + 3) {
+        padding-top: 16px;
+    }
+
+    .value-card__title {
+        font-size: 14px;
+    }
+
+    .value-card__text {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .value-card:nth-child(2n)::after {
+        left: 10px;
+    }
+
+    .value-card:nth-child(2n - 1)::after {
+        right: 10px;
     }
 
     .clients {
