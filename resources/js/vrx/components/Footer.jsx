@@ -110,7 +110,7 @@ export default function Footer() {
                     <p className="footer__word">
                         <img
                             className="footer__logo"
-                            src="/images/bynnas-logo.png?v=12"
+                            src="/images/bynnas-logo.png?v=13"
                             alt=""
                             width="48"
                             height="48"

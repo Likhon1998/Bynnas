@@ -69,7 +69,16 @@ export default function ProductShowcase() {
                             aria-expanded={isActive}
                             aria-label={short}
                         >
-                            <img className="suite-pillar__img" src={image} alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                            <img
+                                className="suite-pillar__img"
+                                src={image}
+                                alt=""
+                                width="960"
+                                height="1200"
+                                loading={index < 2 ? 'eager' : 'lazy'}
+                                decoding="async"
+                                fetchpriority={index === 0 ? 'high' : 'low'}
+                            />
                             <div className="suite-pillar__shade" aria-hidden="true" />
 
                             <p className="suite-pillar__rail" aria-hidden={isActive}>

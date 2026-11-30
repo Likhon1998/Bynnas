@@ -96,7 +96,16 @@ export default function ExperienceSection() {
     return (
         <section id="what-we-do" className="value">
             <div className="value__media" aria-hidden="true">
-                <img className="value__media-img" src={teamPhoto} alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                <img
+                    className="value__media-img"
+                    src={teamPhoto}
+                    alt=""
+                    width="1100"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                />
                 <div className="value__media-shade" />
                 <div className="value__media-glow" />
             </div>

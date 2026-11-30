@@ -57,7 +57,15 @@ function Rail({ images, direction }) {
                         key={`${direction}-${index}`}
                         className={`about-story__shot about-story__shot--${item.tone}`}
                     >
-                        <img src={item.src} alt="" loading="lazy" decoding="async" />
+                        <img
+                            src={item.src}
+                            alt=""
+                            width="640"
+                            height="800"
+                            loading={index < 2 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            fetchpriority="low"
+                        />
                     </figure>
                 ))}
             </div>
@@ -98,7 +106,15 @@ export default function AboutCompany() {
                                 aria-label="Play introduction"
                                 onClick={() => setPlaying(true)}
                             >
-                                <img src={poster} alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                                <img
+                                    src={poster}
+                                    alt=""
+                                    width="1100"
+                                    height="720"
+                                    loading="eager"
+                                    decoding="async"
+                                    fetchpriority="high"
+                                />
                                 <span className="about-story__play-btn" aria-hidden="true">
                                     <svg viewBox="0 0 80 80" width="72" height="72">
                                         <circle cx="40" cy="40" r="40" />
@@ -108,7 +124,15 @@ export default function AboutCompany() {
                             </button>
                         ) : (
                             <div className="about-story__player">
-                                <img src={poster} alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                                <img
+                                    src={poster}
+                                    alt=""
+                                    width="1100"
+                                    height="720"
+                                    loading="eager"
+                                    decoding="async"
+                                    fetchpriority="low"
+                                />
                                 <div className="about-story__player-copy">
                                     <p>We build operational platforms around how teams work — then train, deploy, and support them in production.</p>
                                     <button type="button" onClick={() => setPlaying(false)}>Close</button>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './components/Navigation.jsx';
@@ -7,18 +7,20 @@ import Process from './components/Process.jsx';
 import AboutCompany from './components/AboutCompany.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import ProductShowcase from './components/ProductShowcase.jsx';
-import Achievements from './components/Achievements.jsx';
 import Clients from './components/Clients.jsx';
-import OfficeInvite from './components/OfficeInvite.jsx';
-import BlogIndex from './components/BlogIndex.jsx';
-import BlogPost from './components/BlogPost.jsx';
-import DetailPage from './components/DetailPage.jsx';
 import Footer from './components/Footer.jsx';
 import Atmosphere from './components/Atmosphere.jsx';
 import { parseHash } from './components/FeatureIcon.jsx';
 import { useSiteData } from './site/SiteContext.jsx';
 import { initScrollAnimations } from './animations/scrollAnimations.js';
 import { initParallax } from './animations/parallax.js';
+
+// Heavy image sections load after first paint so hero/about get bandwidth first.
+const Achievements = lazy(() => import('./components/Achievements.jsx'));
+const OfficeInvite = lazy(() => import('./components/OfficeInvite.jsx'));
+const BlogIndex = lazy(() => import('./components/BlogIndex.jsx'));
+const BlogPost = lazy(() => import('./components/BlogPost.jsx'));
+const DetailPage = lazy(() => import('./components/DetailPage.jsx'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -121,15 +123,21 @@ export default function App() {
                         <ExperienceSection />
                         <ProductShowcase />
                         <Process />
-                        <Achievements />
+                        <Suspense fallback={null}>
+                            <Achievements />
+                        </Suspense>
                         <Clients />
-                        <OfficeInvite />
+                        <Suspense fallback={null}>
+                            <OfficeInvite />
+                        </Suspense>
                     </>
                 )}
-                {product && <DetailPage kind="product" item={product} siblings={products} />}
-                {service && <DetailPage kind="do" item={service} siblings={services} />}
-                {showBlogList && <BlogIndex />}
-                {article && <BlogPost post={article} />}
+                <Suspense fallback={null}>
+                    {product && <DetailPage kind="product" item={product} siblings={products} />}
+                    {service && <DetailPage kind="do" item={service} siblings={services} />}
+                    {showBlogList && <BlogIndex />}
+                    {article && <BlogPost post={article} />}
+                </Suspense>
                 {!isHome && !product && !service && !showBlogList && !article && (
                     <section className="detail-page">
                         <div className="detail-shell detail-shell--empty">

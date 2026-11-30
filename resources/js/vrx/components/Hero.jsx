@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { playHeroIntro } from '../animations/heroAnimations.js';
 import { useSiteData } from '../site/SiteContext.jsx';
-import heroPhoto from '../assets/images/about/team-collab.jpg';
+
+// Served from /public so HTML can preload it before React boots.
+const heroPhoto = '/images/hero.jpg';
 
 export default function Hero() {
     const ref = useRef(null);
@@ -34,7 +36,7 @@ export default function Hero() {
                         height="1000"
                         loading="eager"
                         fetchpriority="high"
-                        decoding="async"
+                        decoding="sync"
                     />
                     <div className="hero-media__veil" aria-hidden="true" />
                 </div>

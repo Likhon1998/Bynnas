@@ -14,11 +14,14 @@
                     || str_ends_with((string) ($item['src'] ?? ''), 'resources/js/vrx/main.jsx'));
         @endphp
         <title>{{ $pageTitle }}</title>
-        <link rel="icon" href="{{ asset('images/bynnas-logo.png') }}?v=12" type="image/png">
-        <link rel="apple-touch-icon" href="{{ asset('images/bynnas-logo.png') }}?v=12">
+        <link rel="icon" href="{{ asset('images/bynnas-logo.png') }}?v=13" type="image/png">
+        <link rel="apple-touch-icon" href="{{ asset('images/bynnas-logo.png') }}?v=13">
         @if ($pageDescription)
             <meta name="description" content="{{ $pageDescription }}">
         @endif
+        {{-- Start hero + logo before JS parses so LCP is not blocked by the React bundle --}}
+        <link rel="preload" as="image" href="{{ asset('images/hero.jpg') }}?v=1" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ asset('images/bynnas-logo.png') }}?v=13" fetchpriority="high">
         <style>
             html, body, #root { margin: 0; min-height: 100%; background: #ffffff; color: #0f172a; font-family: 'Manrope', system-ui, sans-serif; }
             .boot { padding: 48px 24px; text-align: center; letter-spacing: .08em; font-weight: 700; font-family: 'Outfit', system-ui, sans-serif; }
@@ -26,17 +29,21 @@
         </style>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+        <noscript>
+            <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+        </noscript>
         @if ($entry)
             @foreach ($entry['css'] ?? [] as $css)
                 <link rel="stylesheet" href="/build/{{ $css }}?v={{ filemtime(public_path('build/'.$css)) }}">
             @endforeach
+            <link rel="modulepreload" href="/build/{{ $entry['file'] }}?v={{ filemtime(public_path('build/'.$entry['file'])) }}">
         @endif
     </head>
     <body>
         <div id="root">
             <p class="boot">
-                <img src="{{ asset('images/bynnas-logo.png') }}?v=12" alt="Bynnas" width="64" height="64" style="width:64px;height:64px;margin:0 auto 14px">
+                <img src="{{ asset('images/bynnas-logo.png') }}?v=13" alt="Bynnas" width="64" height="64" style="width:64px;height:64px;margin:0 auto 14px" fetchpriority="high" decoding="async">
             </p>
         </div>
         <script>
