@@ -14,11 +14,31 @@
                     || str_ends_with((string) ($item['src'] ?? ''), 'resources/js/vrx/main.jsx'));
         @endphp
         <title>{{ $pageTitle }}</title>
-        <link rel="icon" href="{{ asset('images/bynnas-logo.png') }}?v=13" type="image/png">
-        <link rel="apple-touch-icon" href="{{ asset('images/bynnas-logo.png') }}?v=13">
+        {{-- Google Search favicon: stable square URLs at site root (must stay crawlable) --}}
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="theme-color" content="#020617">
+        <meta property="og:site_name" content="Bynnas">
+        <meta property="og:title" content="{{ $pageTitle }}">
         @if ($pageDescription)
             <meta name="description" content="{{ $pageDescription }}">
+            <meta property="og:description" content="{{ $pageDescription }}">
         @endif
+        <meta property="og:image" content="{{ url('/android-chrome-512x512.png') }}">
+        <link rel="canonical" href="{{ url('/') }}">
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@context' => 'https://schema.org',
+                '@type' => 'Organization',
+                'name' => 'Bynnas',
+                'url' => url('/'),
+                'logo' => url('/android-chrome-512x512.png'),
+                'image' => url('/android-chrome-512x512.png'),
+            ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+        </script>
         {{-- Start hero + logo before JS parses so LCP is not blocked by the React bundle --}}
         <link rel="preload" as="image" href="{{ asset('images/hero.jpg') }}?v=1" fetchpriority="high">
         <link rel="preload" as="image" href="{{ asset('images/bynnas-logo.png') }}?v=13" fetchpriority="high">
