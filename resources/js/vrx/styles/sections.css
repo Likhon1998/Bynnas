@@ -2222,7 +2222,7 @@ a.our-clients__tile:hover {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 22px;
-    margin-bottom: 72px;
+    margin-bottom: 0;
 }
 
 .tcard {
